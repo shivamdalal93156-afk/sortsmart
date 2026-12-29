@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+psycopg2-binary
+sqlalchemy>=2
+alembic
+PyJWT
+bcrypt
+python-dotenv
+python-multipart
+pillow
+httpx
+pytest
+numpy
+torch
+torchvision
+tokenizers
+onnxruntime
