@@ -78,6 +78,12 @@ export default function Check({ cfg }: any) {
   function add(files: File[]) {
     tell("");
     if (pending) return;
+    if (blind && items.some((x) => x.result)) {
+      tell(
+        "Clear this batch to start a new assessment. All first choices must be recorded before seeing suggestions.",
+      );
+      return;
+    }
     if (files.length + items.length > 10) {
       tell("Up to ten items per batch. Remove an item or start a new batch.");
       return;
@@ -346,9 +352,10 @@ export default function Check({ cfg }: any) {
             </div>
           )}
           {[...items]
-            .sort(
-              (a, b) =>
-                (b.result?.route?.risk ?? -1) - (a.result?.route?.risk ?? -1),
+            .sort((a, b) =>
+              blind
+                ? 0
+                : (b.result?.route?.risk ?? -1) - (a.result?.route?.risk ?? -1),
             )
             .map((x) => {
               const r = x.result,
@@ -379,7 +386,7 @@ export default function Check({ cfg }: any) {
                         <p>{guide?.instruction}</p>
                       </>
                     )}
-                    {r && !r.dry && (
+                    {r && !r.dry && (!blind || !pending) && (
                       <>
                         <h3>
                           {r.item.name} · {r.route.target}

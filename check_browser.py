@@ -31,6 +31,9 @@ with sync_playwright() as pw:
     for i, r in enumerate(["Dry", "Organic"]):
         p.get_by_label("Your first choice").nth(i).select_option(r)
     click("Check 2 photos")
+    # Both labels must be visible before the first answer can be changed.
+    p.get_by_label("Your final choice").first.wait_for()
+    assert p.get_by_label("Your final choice").count()==2
     for i, r in enumerate(["Dry", "Dry"]):
         p.get_by_label("Your final choice").nth(i).select_option(r)
     click("Hide answers for reviewer")
