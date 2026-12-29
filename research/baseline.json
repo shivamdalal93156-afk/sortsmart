@@ -1,0 +1,263 @@
+{
+  "triage": {
+    "total": 2109,
+    "flagged": 1093,
+    "raw_errors": 215,
+    "flagged_errors": 184,
+    "unflagged_errors": 31
+  },
+  "classes": [
+    "Cardboard",
+    "Electronic Waste",
+    "Glass",
+    "Hazardous Waste",
+    "Metal",
+    "Mixed / Residual Waste",
+    "Organic / Biodegradable",
+    "Paper",
+    "Plastic",
+    "Sanitary Waste"
+  ],
+  "report": {
+    "Cardboard": {
+      "precision": 0.8842592592592593,
+      "recall": 0.9646464646464646,
+      "f1-score": 0.9227053140096618,
+      "support": 198.0
+    },
+    "Electronic Waste": {
+      "precision": 0.9615384615384616,
+      "recall": 0.974025974025974,
+      "f1-score": 0.967741935483871,
+      "support": 385.0
+    },
+    "Glass": {
+      "precision": 0.8673740053050398,
+      "recall": 0.9033149171270718,
+      "f1-score": 0.8849797023004059,
+      "support": 362.0
+    },
+    "Hazardous Waste": {
+      "precision": 0.9265536723163842,
+      "recall": 0.9213483146067416,
+      "f1-score": 0.923943661971831,
+      "support": 178.0
+    },
+    "Metal": {
+      "precision": 0.8809523809523809,
+      "recall": 0.8176795580110497,
+      "f1-score": 0.8481375358166189,
+      "support": 181.0
+    },
+    "Mixed / Residual Waste": {
+      "precision": 0.8444444444444444,
+      "recall": 0.9193548387096774,
+      "f1-score": 0.8803088803088803,
+      "support": 124.0
+    },
+    "Organic / Biodegradable": {
+      "precision": 0.9517241379310345,
+      "recall": 0.9787234042553191,
+      "f1-score": 0.965034965034965,
+      "support": 141.0
+    },
+    "Paper": {
+      "precision": 0.9192825112107623,
+      "recall": 0.8541666666666666,
+      "f1-score": 0.8855291576673866,
+      "support": 240.0
+    },
+    "Plastic": {
+      "precision": 0.812206572769953,
+      "recall": 0.7972350230414746,
+      "f1-score": 0.8046511627906977,
+      "support": 217.0
+    },
+    "Sanitary Waste": {
+      "precision": 0.9076923076923077,
+      "recall": 0.7108433734939759,
+      "f1-score": 0.7972972972972973,
+      "support": 83.0
+    },
+    "accuracy": 0.8980559506875296,
+    "macro avg": {
+      "precision": 0.8956027753420027,
+      "recall": 0.8841338534584416,
+      "f1-score": 0.8880329612681616,
+      "support": 2109.0
+    },
+    "weighted avg": {
+      "precision": 0.8984178618540892,
+      "recall": 0.8980559506875296,
+      "f1-score": 0.8971806649840707,
+      "support": 2109.0
+    }
+  },
+  "confusion": [
+    [
+      191,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      4,
+      0,
+      1
+    ],
+    [
+      3,
+      375,
+      1,
+      2,
+      2,
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      327,
+      1,
+      7,
+      2,
+      3,
+      6,
+      13,
+      1
+    ],
+    [
+      2,
+      6,
+      0,
+      164,
+      3,
+      1,
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      4,
+      2,
+      9,
+      3,
+      148,
+      3,
+      0,
+      1,
+      11,
+      0
+    ],
+    [
+      0,
+      0,
+      4,
+      2,
+      0,
+      114,
+      0,
+      1,
+      3,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      138,
+      0,
+      1,
+      0
+    ],
+    [
+      10,
+      2,
+      4,
+      1,
+      2,
+      6,
+      3,
+      205,
+      6,
+      1
+    ],
+    [
+      2,
+      2,
+      26,
+      0,
+      5,
+      3,
+      1,
+      2,
+      173,
+      3
+    ],
+    [
+      2,
+      3,
+      4,
+      3,
+      1,
+      5,
+      0,
+      3,
+      3,
+      59
+    ]
+  ],
+  "confidence_histogram_10_bins": [
+    0,
+    0,
+    7,
+    37,
+    70,
+    104,
+    112,
+    133,
+    186,
+    1460
+  ],
+  "partitions": {
+    "train": 10538,
+    "validation": 2108,
+    "test": 2109
+  },
+  "groups": 10646,
+  "validation_macro_f1": 0.8749104721501857,
+  "epoch": 2,
+  "temperature": 0.75,
+  "by_source": {
+    "electronic": {
+      "n": 419,
+      "accuracy": 0.9713603818615751
+    },
+    "eswid": {
+      "n": 83,
+      "accuracy": 0.7108433734939759
+    },
+    "household": {
+      "n": 1279,
+      "accuracy": 0.9069585613760751
+    },
+    "taco": {
+      "n": 42,
+      "accuracy": 0.6904761904761905
+    },
+    "trashnet": {
+      "n": 286,
+      "accuracy": 0.8356643356643356
+    }
+  },
+  "high_score_count": 1646,
+  "high_score_accuracy": 0.9732685297691372
+}
