@@ -1,0 +1,38 @@
+[
+  {
+    "year": "2023–24",
+    "page": 19,
+    "household": 100,
+    "nonResidential": 60.5,
+    "estimated": 17.556,
+    "collected": 17.556,
+    "processed": 17.556,
+    "collectors": 51,
+    "source": "https://kspcb.kerala.gov.in/fileViewer/a21GUXF4eGgreDluOXE0T0pjb1E2OWpUdURjZU9RODRlWldqcWJ4a1BNZUVrbGhmL0FCMm8zYk9Nay9Nclc4Sg%2A%2A/0?raw=1",
+    "sha256": "59d42c881ec02ef4ff3ba6c5883e6ab1d0ea3e86436990bdc4bfd6c589a8c037"
+  },
+  {
+    "year": "2024–25",
+    "page": 26,
+    "household": 100,
+    "nonResidential": 83,
+    "estimated": 17.56,
+    "collected": 30.39,
+    "processed": 30.39,
+    "collectors": 51,
+    "source": "https://kspcb.kerala.gov.in/fileViewer/a21GUXF4eGgreDluOXE0T0pjb1E2OGF3OWFYQThGUlBORnBnbXhIRVJqSFZhQ0oyMDdjbDExSGRaOFBOUkpjNnB3RTYzS0ZmZnlqbjRuL2x0aGwvY2c9PQ%2A%2A/0?raw=1",
+    "sha256": "6e228846df7f7b8da9003d57b05fcb1bcdfceb65dbc5cfd0ddbfd1c91e6328e9"
+  },
+  {
+    "year": "2025–26",
+    "page": 23,
+    "household": 100,
+    "nonResidential": 83,
+    "estimated": 18.66,
+    "collected": 13.06,
+    "processed": 13.06,
+    "collectors": 51,
+    "source": "https://kspcb.kerala.gov.in/fileViewer/a21GUXF4eGgreDluOXE0T0pjb1E2OFNqTC95bTNOTVhYbzB2NDJjY2phVWE3bzM3ZnRYdmh3bndwNEFlOVloa3F6QWUvZ1FEanZMNXlmSy9Ed1lwdlE9PQ%2A%2A/0?raw=1",
+    "sha256": "bf6f67613fbdfd55d490559b1cf25cd5da35544c27850288c33284789bc7ab23"
+  }
+]
