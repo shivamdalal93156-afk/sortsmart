@@ -1,0 +1,436 @@
+@import "tailwindcss";
+:root {
+  font:
+    16px/1.5 "Segoe UI",
+    Arial,
+    sans-serif;
+  color: #193c32;
+  background: #f5f6ee;
+  --pine: #103f33;
+  --lime: #ceef85;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+.btn,
+.brand,
+nav a,
+header,
+aside,
+.actions,
+.filters,
+.row,
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+button,
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  background: var(--pine);
+  color: white;
+  font-weight: 600;
+  padding: 11px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.18s;
+}
+button:hover,
+.btn:hover {
+  filter: brightness(1.15);
+  box-shadow: 0 3px 12px #17433119;
+}
+button:disabled {
+  opacity: 0.5;
+}
+.light {
+  background: #e5eee4;
+  color: #164735;
+}
+.lime {
+  background: var(--lime);
+  color: var(--pine);
+}
+a,
+summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+summary {
+  padding: 13px 0;
+}
+details {
+  min-width: 0;
+  max-width: 100%;
+}
+.brand {
+  font-weight: 800;
+  font-size: 25px;
+  letter-spacing: -1.1px;
+  gap: 8px;
+}
+header,
+.banner,
+.row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.public {
+  max-width: 1320px;
+  margin: auto;
+  padding: 0 5%;
+}
+.public header {
+  padding: 26px 0;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #d8e2d6;
+}
+.public nav {
+  display: flex;
+  gap: 34px;
+}
+.tag,
+small {
+  font-size: 12px;
+  letter-spacing: 0.055em;
+  font-weight: 650;
+  display: block;
+}
+.tag {
+  display: inline-flex;
+  border-radius: 30px;
+  background: #fff0ce;
+  color: #744415;
+  padding: 6px 13px;
+  letter-spacing: 0.015em;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 56px 0 80px;
+}
+.hero p {
+  font-size: 19px;
+  max-width: 450px;
+  margin: 22px 0 30px;
+}
+h1,
+h2,
+h3,
+strong {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+h1 {
+  font-size: clamp(45px, 5.4vw, 78px);
+  margin-top: 18px;
+}
+em {
+  font-family: Georgia;
+  color: #32715b;
+  font-weight: 400;
+}
+h2 {
+  font-size: clamp(28px, 3vw, 43px);
+  margin: 24px 0;
+}
+h3 {
+  font-size: 21px;
+  margin: 6px 0 16px;
+  letter-spacing: -0.025em;
+}
+p {
+  color: #597067;
+  margin: 9px 0 15px;
+}
+section {
+  min-width: 0;
+  background: white;
+  border: 1px solid #dfe7dd;
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 18px;
+  overflow: auto;
+}
+footer {
+  margin-top: 56px;
+  border-top: 1px solid #dce1d9;
+  padding: 24px 0;
+  font-size: 14px;
+}
+.grid2,
+.grid3,
+.kpis,
+.shell {
+  display: grid;
+  gap: 18px;
+}
+.grid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid3,
+.kpis {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.grid2 section,
+.kpis section {
+  margin: 0;
+}
+.shell {
+  grid-template-columns: 234px minmax(0, 1fr);
+  gap: 0;
+}
+aside {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 30px 18px;
+  background: #113f34;
+  color: #e8f5ed;
+}
+aside small {
+  opacity: 0.75;
+  text-transform: uppercase;
+  margin: 25px 10px 6px;
+}
+aside .brand {
+  padding-left: 8px;
+  color: var(--lime);
+}
+aside a {
+  padding: 11px 15px;
+  margin: 4px 0;
+  border-radius: 12px;
+  font-size: 15px;
+}
+aside a:hover,
+aside button {
+  background: #235444;
+}
+aside a.active {
+  background: var(--lime);
+  color: #103f33;
+}
+aside button {
+  margin-top: auto;
+}
+main {
+  padding: 32px 4%;
+  max-width: 1480px;
+  width: 100%;
+  margin: auto;
+  align-self: start;
+  margin-top: 0;
+  min-width: 0;
+}
+.banner {
+  background: radial-gradient(circle at top right, #356d50, #104333 62%);
+  color: white;
+  padding: 32px;
+  border-radius: 22px;
+  margin: 24px 0;
+}
+.banner h2 {
+  margin: 10px 0;
+  font-size: 34px;
+}
+.banner small {
+  color: var(--lime);
+}
+.kpis {
+  margin: 18px 0;
+}
+.kpis strong {
+  display: block;
+  font-size: 29px;
+  margin-top: 12px;
+}
+.kpis small {
+  color: #527166;
+}
+form,
+.filters,
+.actions {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  flex: 1;
+  min-width: min(170px, 100%);
+  max-width: 100%;
+}
+input,
+select {
+  padding: 11px;
+  border-radius: 10px;
+  background: #f6f8f4;
+  border: 1px solid #d7e2d8;
+  min-width: 0;
+  width: 100%;
+  height: 45px;
+  color: #153c32;
+  font-size: 14px;
+}
+input:focus,
+select:focus {
+  outline: 2px solid #79aa75;
+}
+input::file-selector-button {
+  font-weight: bold;
+  margin-right: 10px;
+  cursor: pointer;
+}
+.filters label {
+  min-width: 122px;
+  max-width: 185px;
+}
+.auth {
+  max-width: 480px;
+  margin: 42px auto;
+  padding: 34px;
+}
+.auth form {
+  display: grid;
+}
+form p {
+  flex-basis: 100%;
+  font-size: 14px;
+  font-weight: 600;
+  color: #914715;
+}
+.row {
+  padding: 17px 0;
+  border-top: 1px solid #e4ebe5;
+  overflow-wrap: anywhere;
+}
+.row p {
+  margin: 3px 0;
+}
+.row small {
+  margin-bottom: 6px;
+}
+table {
+  width: 100%;
+  font-size: 14px;
+  white-space: nowrap;
+}
+td,
+th {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e4ebe5;
+}
+.empty {
+  text-align: center;
+  padding: 30px;
+}
+progress {
+  accent-color: #287751;
+}
+code {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  .shell,
+  .hero,
+  .grid2,
+  .grid3 {
+    grid-template-columns: 1fr;
+  }
+  aside {
+    position: static;
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 14px;
+    max-width: 100%;
+    min-width: 0;
+  }
+  aside nav {
+    grid-row: 2;
+    grid-column: 1/-1;
+    display: flex;
+    overflow: auto;
+  }
+  aside a {
+    white-space: nowrap;
+    padding: 9px 12px;
+  }
+  aside small {
+    display: none;
+  }
+  .public nav {
+    order: 3;
+    gap: 16px;
+    font-size: 14px;
+  }
+  .hero {
+    padding: 32px 0;
+  }
+  .scene {
+    max-width: 490px;
+    margin: auto;
+  }
+  .kpis {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .kpis section {
+    padding: 15px;
+  }
+  .kpis strong {
+    font-size: 23px;
+  }
+  .filters label {
+    flex: 1 1 42%;
+  }
+  .filters button {
+    font-size: 13px;
+    padding: 10px;
+  }
+  main {
+    padding: 20px 4%;
+  }
+  section {
+    padding: 16px;
+  }
+}
+@media print {
+  aside,
+  button,
+  .filters,
+  .btn {
+    display: none !important;
+  }
+  .shell {
+    display: block;
+  }
+  section {
+    break-inside: avoid;
+    overflow: visible;
+  }
+  main {
+    padding: 0;
+  }
+  table {
+    font-size: 11px;
+  }
+}
