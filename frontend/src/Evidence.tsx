@@ -10,6 +10,27 @@ export function ModelReport({ evaluation: e }: any) {
   const r = e.report;
   return (
     <>
+      <section>
+        <small>PHOTO CHECK · MULTIPLE ITEMS</small>
+        <h3>What the scanner found in 50 Indian litter photos</h3>
+        <p>
+          It suggested multiple items in 25 photos. Of 92 suggested regions, 61
+          matched one of the 145 annotated objects. Among 49 matches with
+          comparable material labels, 35 materials were correct.
+        </p>
+        <p>
+          Each match required at least 50% intersection over union with a
+          distinct labelled box. This small IURWDD test sample covers outdoor
+          litter. Items can be missed, so try a close-up if needed.
+        </p>
+        <p>
+          In a separate check the scanner declined 50 of 50 Imagenette
+          validation photos, five per class. Other unrelated images may still
+          receive suggestions.
+        </p>
+      </section>
+      <h3>Single-item classifier only</h3>
+      <p>The scores below exclude scene screening and object location.</p>
       <div className="kpis">
         {[
           ["Test examples", e.partitions?.test],
