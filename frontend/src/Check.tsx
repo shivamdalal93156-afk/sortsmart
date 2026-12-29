@@ -51,6 +51,117 @@ function choice(
     </label>
   );
 }
+function Focus({ src, add, disabled }: any) {
+  const [open, show] = useState(false);
+  const [area, select] = useState<number[]>([]);
+  const img = useRef<HTMLImageElement>(null);
+  function point(e: React.PointerEvent) {
+    const r = e.currentTarget.getBoundingClientRect();
+    return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height].map(
+      (n) => Math.min(1, Math.max(0, n)),
+    );
+  }
+  const [a, b, c, d] = area;
+  const x = Math.min(a, c),
+    y = Math.min(b, d),
+    w = Math.abs(c - a),
+    h = Math.abs(d - b);
+  const valid =
+    area.length === 4 &&
+    w * img.current!.naturalWidth >= 48 &&
+    h * img.current!.naturalHeight >= 48;
+  async function crop() {
+    const photo = img.current!;
+    const canvas = document.createElement("canvas");
+    const W = photo.naturalWidth,
+      H = photo.naturalHeight;
+    const scale = Math.min(1, 1280 / Math.max(W * w, H * h));
+    canvas.width = Math.round(W * w * scale);
+    canvas.height = Math.round(H * h * scale);
+    canvas
+      .getContext("2d")!
+      .drawImage(
+        photo,
+        x * W,
+        y * H,
+        w * W,
+        h * H,
+        0,
+        0,
+        canvas.width,
+        canvas.height,
+      );
+    canvas.toBlob(
+      (blob) => {
+        if (blob)
+          add([new File([blob], "closeup.jpg", { type: "image/jpeg" })]);
+        show(false);
+        select([]);
+      },
+      "image/jpeg",
+      0.94,
+    );
+  }
+  return (
+    <div style={{ gridColumn: "1 / -1" }}>
+      <button
+        className="light"
+        disabled={disabled}
+        aria-expanded={open}
+        onClick={() => {
+          show(!open);
+          select([]);
+        }}
+      >
+        {open ? "Cancel crop" : "Missed an item? Crop it"}
+      </button>
+      {open && (
+        <>
+          <p>
+            Drag a rectangle around one item, then add the close-up to this
+            batch.
+          </p>
+          <div
+            className="scene-map"
+            style={{
+              touchAction: "none",
+              cursor: "crosshair",
+              userSelect: "none",
+            }}
+            onPointerDown={(e) => {
+              e.currentTarget.setPointerCapture(e.pointerId);
+              select(point(e));
+            }}
+            onPointerMove={(e) => {
+              if (e.currentTarget.hasPointerCapture(e.pointerId))
+                select([...area.slice(0, 2), ...point(e)]);
+            }}
+          >
+            <img
+              ref={img}
+              src={src}
+              draggable={false}
+              alt="Select the item to check again"
+            />
+            {area.length === 4 && (
+              <span
+                style={{
+                  left: x * 100 + "%",
+                  top: y * 100 + "%",
+                  width: w * 100 + "%",
+                  height: h * 100 + "%",
+                }}
+              />
+            )}
+          </div>
+          <button disabled={disabled || !valid} onClick={crop}>
+            {valid ? "Add close-up" : "Select at least 48 × 48 pixels"}
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
 export default function Check({ cfg }: any) {
   const [stage, go] = useState("choose");
   const [items, update] = useState<Pick[]>([]),
@@ -282,8 +393,9 @@ export default function Check({ cfg }: any) {
       <small>HOUSEHOLD SORTING &nbsp; / &nbsp; PHOTO CHECK</small>
       <h2>Check before handover</h2>
       <p>
-        One item per photo. Put the item in the centre and crop out other waste,
-        people and addresses.
+        Space items apart on a plain surface. We check up to eight visible
+        regions per photo. Avoid people and addresses. Touching items may merge
+        and small objects may be missed.
       </p>
       <div className="check-layout">
         <div>
@@ -359,13 +471,41 @@ export default function Check({ cfg }: any) {
             )
             .map((x) => {
               const r = x.result,
-                guide = cfg.categories.find((c) => c.name === r?.item.name);
+                guide = cfg.categories.find((c) => c.name === r?.item?.name);
+              const visible = r && (!blind || !pending);
+              const marked =
+                visible &&
+                r.items.some(
+                  (d) => d.box[2] - d.box[0] < 1 || d.box[3] - d.box[1] < 1,
+                );
               return (
                 <section key={x.id} className="check-row">
-                  <img src={x.url} alt="Selected waste item" />
+                  {marked ? (
+                    <div className="scene-map">
+                      <img
+                        src={x.url}
+                        alt="Uploaded photo with numbered regions"
+                      />
+                      {r.items.map(({ box: [l, t, right, b] }, i) => (
+                        <span
+                          key={i}
+                          style={{
+                            left: l * 100 + "%",
+                            top: t * 100 + "%",
+                            width: (right - l) * 100 + "%",
+                            height: (b - t) * 100 + "%",
+                          }}
+                        >
+                          <b>{i + 1}</b>
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <img src={x.url} alt="Selected photo" />
+                  )}
                   <div>
                     <small>
-                      ITEM {items.indexOf(x) + 1} · {x.id.slice(0, 8)}
+                      PHOTO {items.indexOf(x) + 1} · {x.id.slice(0, 8)}
                     </small>
                     {blind &&
                       choice(
@@ -376,7 +516,52 @@ export default function Check({ cfg }: any) {
                       )}
                     {x.error && <p role="alert">{x.error}</p>}
                     {!r && !blind && <p>Waiting for a check</p>}
-                    {r?.dry && (
+                    {visible && !r.items.length && (
+                      <>
+                        <h3>No waste detected</h3>
+                        <p>
+                          Try a clearer close-up with no faces. If this is
+                          waste, remove this photo and try again.
+                        </p>
+                      </>
+                    )}
+                    {visible && r.items.length > 1 && (
+                      <>
+                        <h3>{r.items.length} possible items</h3>
+                        {blind ? (
+                          <p>
+                            Remove this photo and check each item separately to
+                            compare decisions.
+                          </p>
+                        ) : (
+                          r.items.map((d, i) => (
+                            <div className="scene-result" key={i}>
+                              <b>
+                                {i + 1}. {d.item.name}
+                                {d.route && " · " + d.route.target}
+                              </b>
+                              {d.item.confidence < 0.8 && (
+                                <p>
+                                  Uncertain · Check this item before sorting.
+                                </p>
+                              )}
+                              <p>
+                                {
+                                  cfg.categories.find(
+                                    (c) => c.name === d.item.name,
+                                  )?.instruction
+                                }
+                              </p>
+                            </div>
+                          ))
+                        )}
+                        <p>
+                          Check each numbered suggestion. Photograph missed
+                          items separately.
+                        </p>
+                      </>
+                    )}
+                    {visible && r.item && r.dry && (
                       <>
                         <h3>{r.item.name}</h3>
                         <p>
@@ -386,11 +571,14 @@ export default function Check({ cfg }: any) {
                         <p>{guide?.instruction}</p>
                       </>
                     )}
-                    {r && !r.dry && (!blind || !pending) && (
+                    {visible && r.item && !r.dry && (
                       <>
                         <h3>
                           {r.item.name} · {r.route.target}
                         </h3>
+                        {r.item.confidence < 0.8 && (
+                          <p>Uncertain · Check this item before sorting.</p>
+                        )}
                         <p>{guide?.instruction}</p>
                         <b>
                           {r.route.risk >= 0.1
@@ -420,6 +608,9 @@ export default function Check({ cfg }: any) {
                   >
                     <Trash2 size={16} />
                   </button>
+                  {visible && !blind && items.length < 10 && (
+                    <Focus src={x.url} add={add} disabled={pending} />
+                  )}
                 </section>
               );
             })}
@@ -498,7 +689,7 @@ export default function Check({ cfg }: any) {
               {dry
                 ? "Only use for a known dry item made of paper, cardboard, glass, metal or plastic. Trained on Indian outdoor photos. Use Quick check if unsure."
                 : blind
-                  ? "Choose a route before revealing the AI suggestion. Record your final choice, then pass the screen to an independent reviewer."
+                  ? "Use one item per photo. Choose a route before revealing the AI suggestion. Record your final choice, then pass the screen to an independent reviewer."
                   : "Check photos together. Items with the most uncertainty about their route appear first."}
             </p>
             <p>

@@ -34,6 +34,15 @@ with sync_playwright() as p:
         page.set_input_files('input[type=file]',{'name':'example.jpg','mimeType':'image/jpeg','buffer':photo})
         page.get_by_role('button',name='Review photo').click()
         see('Local MobileNetV3')
+        z=zipfile.ZipFile(data/'india.archive')
+        names=[n for n in z.namelist() if n.startswith('test/') and n.endswith('.jpg') and 2<=len(z.read(n[:-4]+'.txt').decode().strip().splitlines())<=5]
+        page.set_input_files('input[type=file]',{'name':'pair.jpg','mimeType':'image/jpeg','buffer':z.read(names[4])})
+        page.get_by_role('button',name='Review photo').click()
+        see('Item 2')
+        assert page.get_by_role('button',name='View photo',exact=True).count()>=2
+        page.get_by_role('button',name='View photo',exact=True).first.click()
+        page.locator('section img').first.wait_for()
+        print('Private multi-item scan and crop access passed')
         assert not errors,errors
         print('Model, guide, and municipal evidence passed')
     finally:

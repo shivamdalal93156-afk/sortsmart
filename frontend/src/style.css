@@ -558,6 +558,36 @@ code {
 .check-row h3 {
   margin-top: 12px;
 }
+.scene-map {
+  grid-column: 1 / -1;
+  position: relative;
+  width: min(100%, 420px);
+  justify-self: center;
+}
+.scene-map + div {
+  grid-column: 1 / 3;
+}
+.scene-map img {
+  display: block;
+  aspect-ratio: auto;
+  height: auto;
+}
+.scene-map span {
+  position: absolute;
+  border: 2px solid #adffac;
+  box-shadow: 0 0 0 1px #103d32;
+}
+.scene-map b {
+  display: block;
+  width: 23px;
+  text-align: center;
+  color: white;
+  background: #103d32;
+}
+.scene-result {
+  border-left: 3px solid #32a778;
+  padding-left: 12px;
+}
 .check-page [role="alert"] {
   color: #8f371b;
 }

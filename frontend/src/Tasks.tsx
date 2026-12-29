@@ -28,20 +28,17 @@ function PhotoView({ id }: any) {
   );
 }
 function Scanner({ cfg }: any) {
-  const [x, set] = useState<any>(),
-    [cat, choose] = useState(0),
-    [done, finish] = useState(false);
-  const c = cfg.categories.find((y) => y.id === cat);
+  const [items, set] = useState<any[]>();
   return (
     <div className="grid2">
       <section>
-        <h3>Identify an item</h3>
+        <h3>Identify waste</h3>
         <p>
-          One object per image. Avoid faces and addresses. Photos are stored
-          privately for review.
+          Space items apart and avoid faces or addresses. Accepted images or
+          item crops are saved privately for review.
         </p>
         <p>
-          Photograph a single material up close. Scores rank possible labels.
+          We check up to eight regions. Try a close-up for missed items.
           Hazardous examples cover batteries only. Check every suggestion before
           handover.
         </p>
@@ -52,9 +49,7 @@ function Scanner({ cfg }: any) {
             const body = new FormData();
             body.append("file", d.file);
             const r = (await api.post("/scanner/predict", body)).data;
-            set(r);
-            choose(r.category || 0);
-            finish(false);
+            set(r.items);
             return "Photo processed";
           }}
         >
@@ -69,82 +64,94 @@ function Scanner({ cfg }: any) {
           </label>
         </Form>
       </section>
-      {x && (
-        <section key={x.id}>
-          <small>{x.mode}</small>
-          <PhotoView id={x.photo} />
-          <h3>
-            {x.category
-              ? x.predicted_class + " · " + rate(Math.round(x.confidence * 100))
-              : "Manual classification"}
-          </h3>
-          {x.requires_manual_review && <p>Manual review recommended.</p>}
-          {x.route && (
-            <p>
-              Check the handover route · {x.route.target}.{" "}
-              {x.route.risk >= 0.1 &&
-                "The next most likely route is " +
-                  x.route.alternative +
-                  "."}{" "}
-              Model score outside the first route is{" "}
-              {x.route.risk < 0.001
-                ? "under 0.1"
-                : (100 * x.route.risk).toFixed(1)}
-              %. Confirm acceptance locally.
-            </p>
-          )}
-          {x.alternatives.map((a) => (
-            <p key={a.name}>
-              {a.name} · {rate(Math.round(a.confidence * 100))}
-            </p>
-          ))}
-          <select
-            disabled={done}
-            value={cat}
-            onChange={(e) => choose(+e.target.value)}
-          >
-            <option value={0}>Select material</option>
-            {cfg.categories.map((y) => (
-              <option key={y.id} value={y.id}>
-                {y.name}
-              </option>
-            ))}
-          </select>
-          {c && (
-            <>
-              <h3>{c.stream}</h3>
-              {c.instruction}
-              <p>Avoid — {c.mistake}</p>
-              <small>{c.source}</small>
-              {done ? (
-                <Link
-                  className="btn"
-                  to={"/Ledger?category=" + cat + "&photo=" + x.photo}
-                >
-                  Record weight
-                </Link>
-              ) : (
-                <Action
-                  run={async () => {
-                    await api.post("/scanner/feedback", {
-                      category: cat,
-                      prediction: x.id,
-                    });
-                    finish(true);
-                  }}
-                >
-                  {!x.category
-                    ? "Save manual label"
-                    : cat === x.category
-                      ? "Confirm"
-                      : "Correct prediction"}
-                </Action>
-              )}
-            </>
-          )}
+      {items?.length === 0 && (
+        <section role="status">
+          <h3>No waste detected</h3>
+          <p>No photo saved. Try a clear, close-up photo with no faces.</p>
         </section>
       )}
+      {items?.map((x, i) => (
+        <ScanItem key={x.id} x={x} cfg={cfg} number={i + 1} />
+      ))}
     </div>
+  );
+}
+function ScanItem({ x, cfg, number }: any) {
+  const [cat, choose] = useState(x.category || 0);
+  const [done, finish] = useState(false);
+  const c = cfg.categories.find((y) => y.id === cat);
+  return (
+    <section key={x.id}>
+      <small>
+        Item {number} · {x.mode}
+      </small>
+      <PhotoView id={x.photo} />
+      <h3>
+        {x.category
+          ? x.predicted_class + " · " + rate(Math.round(x.confidence * 100))
+          : "Manual classification"}
+      </h3>
+      {x.requires_manual_review && <p>Manual review recommended.</p>}
+      {x.route && (
+        <p>
+          Check the handover route · {x.route.target}.{" "}
+          {x.route.risk >= 0.1 &&
+            "The next most likely route is " + x.route.alternative + "."}{" "}
+          Model score outside the first route is{" "}
+          {x.route.risk < 0.001 ? "under 0.1" : (100 * x.route.risk).toFixed(1)}
+          %. Confirm acceptance locally.
+        </p>
+      )}
+      {x.alternatives.map((a) => (
+        <p key={a.name}>
+          {a.name} · {rate(Math.round(a.confidence * 100))}
+        </p>
+      ))}
+      <select
+        disabled={done}
+        value={cat}
+        onChange={(e) => choose(+e.target.value)}
+      >
+        <option value={0}>Select material</option>
+        {cfg.categories.map((y) => (
+          <option key={y.id} value={y.id}>
+            {y.name}
+          </option>
+        ))}
+      </select>
+      {c && (
+        <>
+          <h3>{c.stream}</h3>
+          {c.instruction}
+          <p>Avoid — {c.mistake}</p>
+          <small>{c.source}</small>
+          {done ? (
+            <Link
+              className="btn"
+              to={"/Ledger?category=" + cat + "&photo=" + x.photo}
+            >
+              Record weight
+            </Link>
+          ) : (
+            <Action
+              run={async () => {
+                await api.post("/scanner/feedback", {
+                  category: cat,
+                  prediction: x.id,
+                });
+                finish(true);
+              }}
+            >
+              {!x.category
+                ? "Save manual label"
+                : cat === x.category
+                  ? "Confirm"
+                  : "Correct prediction"}
+            </Action>
+          )}
+        </>
+      )}
+    </section>
   );
 }
 export default function Tasks({ me, page, cfg, v, reload, profile }: any) {

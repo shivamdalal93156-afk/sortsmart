@@ -44,7 +44,7 @@ with sync_playwright() as p:
         check("Weekly waste")
         page.screenshot(path="../../work/dashboard.png")
         go("Scanner")
-        check("Identify an item")
+        check("Identify waste")
         page.set_viewport_size({"width": 390, "height": 844})
         assert page.evaluate("document.documentElement.scrollWidth<=window.innerWidth")
         go("Impact")
