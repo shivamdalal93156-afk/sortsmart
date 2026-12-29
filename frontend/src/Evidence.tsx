@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import rows from "./municipal.json";
 import RouteCheck from "./RouteCheck";
-import { useData } from "./core";
+import data from "../../backend/evaluation.json";
 import { Download } from "lucide-react";
 const pct = (v: number) => (100 * v).toFixed(1) + "%";
 export function ModelReport({ evaluation: e }: any) {
@@ -202,7 +202,6 @@ export function ModelReport({ evaluation: e }: any) {
 }
 export default function Evidence() {
   const [first, set] = useState(0);
-  const { data, error } = useData("/model-report");
   const diff = rows[2].nonResidential - rows[first].nonResidential;
   const csv = [
     "Period,Household dry coverage %,Non-residential dry coverage %,Estimated generation TPD,Reported collected TPD,Reported processed TPD,Collectors,Page,Source",
@@ -388,8 +387,7 @@ export default function Evidence() {
       <section>
         <small>LOCAL MOBILENETV3 / HELD-OUT TEST</small>
         <h3>How well does the scanner identify materials?</h3>
-        {error ||
-          (!data ? "Reading evaluation…" : <ModelReport evaluation={data} />)}
+        <ModelReport evaluation={data} />
       </section>
     </div>
   );

@@ -21,11 +21,11 @@ import {
 } from "lucide-react";
 import { api, Form, useData, message } from "./core";
 import Land from "./Land";
-import Evidence from "./Evidence";
 import Check from "./Check";
 import { lazy, Suspense } from "react";
 const Stats = lazy(() => import("./Stats"));
-import Tasks from "./Tasks";
+const Tasks = lazy(() => import("./Tasks"));
+const Evidence = lazy(() => import("./Evidence"));
 import "./style.css";
 const nav: any = {
   Check: ScanLine,
@@ -87,7 +87,7 @@ const profile = (cfg: any) => [
   ["size", "Household size", "number"],
   ["ward", "Ward", cfg.wards],
 ];
-function App() {
+export function App() {
   const path = useLocation().pathname.slice(1) || "Overview";
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -99,33 +99,62 @@ function App() {
   const [v, refresh] = useState(0),
     [me, user] = useState<any>(),
     [error, set] = useState("");
-  const { data: cfg, error: err } = useData("/config", v);
+  const signed = typeof window !== "undefined" && !!sessionStorage.token;
+  const needsConfig = signed || !!me || path === "register" || path === "guide";
+  const { data: cfg, error: err } = useData(
+    needsConfig || path === "Check" ? "/config" : null,
+    v,
+  );
   function reload() {
     refresh((x) => x + 1);
   }
   useEffect(() => {
+    let current = true;
     if (sessionStorage.token)
       api
         .get("/auth/me")
-        .then((r) => user(r.data))
+        .then((r) => {
+          if (current && sessionStorage.token) user(r.data);
+        })
         .catch((e) => {
-          delete sessionStorage.token;
+          if (!current) return;
+          if (e.response?.status === 401 || e.response?.status === 403)
+            delete sessionStorage.token;
           set(message(e));
           user(null);
         });
+    return () => {
+      current = false;
+    };
   }, [v]);
   function logout() {
     delete sessionStorage.token;
     user(null);
     location.hash = "/";
   }
-  if (err)
+  if (needsConfig && (err || (signed && !me && error)))
     return (
       <main>
-        {err} <button onClick={reload}>Retry</button>
+        {err || error}{" "}
+        <button
+          onClick={() => {
+            set("");
+            reload();
+          }}
+        >
+          Retry
+        </button>
+        {signed && <button onClick={logout}>Sign out</button>}
       </main>
     );
-  if (!cfg) return <main>Connecting to SortSmart…</main>;
+  if (needsConfig && (!cfg || (signed && !me)))
+    return (
+      <main role="status">
+        Loading{" "}
+        {signed ? "your workspace" : path === "guide" ? "waste guide" : "wards"}
+        …
+      </main>
+    );
   const auth = async (data: any) => {
     sessionStorage.token = (await api.post("/auth/" + path, data)).data.token;
     location.hash = "/";
@@ -168,9 +197,19 @@ function App() {
             </Link>
           </section>
         ) : path === "Check" ? (
-          <Check cfg={cfg} />
+          <>
+            {err && (
+              <p role="alert">
+                Disposal guidance unavailable.{" "}
+                <button onClick={reload}>Retry</button>
+              </p>
+            )}
+            <Check cfg={cfg ?? { categories: [] }} />
+          </>
         ) : path === "Evidence" ? (
-          <Evidence />
+          <Suspense fallback={<p role="status">Loading evidence…</p>}>
+            <Evidence />
+          </Suspense>
         ) : path === "guide" ? (
           <>
             <h2>Waste guide</h2>
@@ -313,21 +352,26 @@ function App() {
         {page === "Check" ? (
           <Check cfg={cfg} />
         ) : page === "Evidence" ? (
-          <Evidence />
+          <Suspense fallback={<p role="status">Loading evidence…</p>}>
+            <Evidence />
+          </Suspense>
         ) : me.role !== "worker" &&
           ["Overview", "Impact", "Wards"].includes(page) ? (
           <Suspense fallback={<p role="status">Loading charts…</p>}>
             <Stats key={page} {...props} />
           </Suspense>
         ) : (
-          <Tasks key={page} {...props} />
+          <Suspense fallback={<p role="status">Loading workspace…</p>}>
+            <Tasks key={page} {...props} />
+          </Suspense>
         )}
       </main>
     </div>
   );
 }
-createRoot(document.getElementById("root")!).render(
-  <HashRouter>
-    <App />
-  </HashRouter>,
-);
+if (!import.meta.env.SSR)
+  createRoot(document.getElementById("root")!).render(
+    <HashRouter>
+      <App />
+    </HashRouter>,
+  );
