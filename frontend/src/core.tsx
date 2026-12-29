@@ -15,9 +15,13 @@ export function message(e: any) {
     ? d.map((x) => x.loc.at(-1) + " • " + x.msg).join(", ")
     : d || e.message || "Connection unavailable";
 }
-export function useData(path: string, refresh = 0) {
+export function useData(path: string | null, refresh = 0) {
   const [state, set] = useState<any>({});
   useEffect(() => {
+    if (!path) {
+      set({});
+      return;
+    }
     let ok = true;
     set({});
     api
@@ -103,11 +107,19 @@ export function Form({
               <input
                 {...props}
                 type={kind}
-                step={kind === "number" ? "0.001" : undefined}
-                min={kind === "number" ? 0 : undefined}
+                step={
+                  kind === "number"
+                    ? key === "size"
+                      ? "1"
+                      : "0.001"
+                    : undefined
+                }
+                min={kind === "number" ? (key === "size" ? 1 : 0) : undefined}
                 accept={
                   kind === "file"
-                    ? "image/jpeg,image/png,image/webp,.csv"
+                    ? key === "photo"
+                      ? "image/jpeg,image/png,image/webp"
+                      : ".csv,text/csv"
                     : undefined
                 }
               />

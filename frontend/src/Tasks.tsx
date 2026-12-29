@@ -165,22 +165,29 @@ export default function Tasks({ me, page, cfg, v, reload, profile }: any) {
     People: "users",
     Imports: "imports",
   };
-  const { data, error } = useData("/" + (paths[page] || "config"), v);
-  const staff = useData(admin ? "/users" : "/config", v).data;
+  const { data: remote, error } = useData(
+    paths[page] ? "/" + paths[page] : null,
+    v,
+  );
+  const data = paths[page] ? remote : cfg;
+  const staff = useData(
+    admin && ["Reports", "Collections"].includes(page) ? "/users" : null,
+    v,
+  ).data;
   const history = useData(
     !worker && ["Verification", "Collections", "Ledger"].includes(page)
       ? "/recycling/records"
-      : "/config",
+      : null,
     v,
   ).data;
   const evaluation = useData(
-    admin && page === "Imports" ? "/evaluation" : "/config",
+    admin && page === "Imports" ? "/evaluation" : null,
     v,
   ).data;
   const stats = useData(
     page === "Coach"
       ? "/waste/summary?start=" + dateText(-6) + "&end=" + dateText()
-      : "/config",
+      : null,
     v,
   ).data;
   const workers = admin
@@ -297,7 +304,11 @@ export default function Tasks({ me, page, cfg, v, reload, profile }: any) {
                       </Action>
                     )}
                     {x.locked ? (
-                      <small>Tracked batch</small>
+                      x.can_request ? (
+                        <small>Cancelled · you can request again</small>
+                      ) : (
+                        <small>Tracked batch</small>
+                      )
                     ) : (
                       <>
                         <button
@@ -400,7 +411,8 @@ export default function Tasks({ me, page, cfg, v, reload, profile }: any) {
                       {cat(x.category)} / {kg(x.weight)}
                     </b>
                     <p>
-                      {x.location} · {x.day}
+                      {x.location ? x.location + " · " : ""}
+                      {x.day}
                     </p>
                     {x.result && (
                       <p>
@@ -412,14 +424,20 @@ export default function Tasks({ me, page, cfg, v, reload, profile }: any) {
                     )}
                     {trace(x.waste)}
                   </div>
-                  {admin && ["Pending", "Assigned"].includes(x.status) && (
-                    <Form
-                      fields={[["worker", "Worker", workers]]}
-                      init={{ worker: x.worker }}
-                      submit={(d) => send(path + "/assign", d)}
-                      label="Assign"
-                    />
-                  )}
+                  {admin &&
+                    ["Pending", "Assigned"].includes(x.status) &&
+                    (staff && !workers.length ? (
+                      <Link to="/People" className="btn light">
+                        Add an active worker
+                      </Link>
+                    ) : (
+                      <Form
+                        fields={[["worker", "Worker", workers]]}
+                        init={{ worker: x.worker }}
+                        submit={(d) => send(path + "/assign", d)}
+                        label="Assign"
+                      />
+                    ))}
                   {((worker && x.status === "Assigned") ||
                     (home && x.status === "Pending")) && (
                     <Action run={() => send(path, {}, "patch")}>
@@ -539,7 +557,7 @@ export default function Tasks({ me, page, cfg, v, reload, profile }: any) {
             fields={[
               ["name", "Name"],
               ["email", "Email", "email"],
-              ["password", "Temporary password", "password"],
+              ["password", "Worker password · 10–72 bytes", "password"],
             ]}
             submit={(d) => send("/users", d)}
           />
@@ -690,8 +708,8 @@ export default function Tasks({ me, page, cfg, v, reload, profile }: any) {
                   await api.post("/education", { ...d, lesson: lesson.id })
                 ).data;
                 if (ok) {
-                  alert("Correct!");
                   reload();
+                  return "Correct!";
                 }
                 return "Try again";
               }}
@@ -719,8 +737,8 @@ export default function Tasks({ me, page, cfg, v, reload, profile }: any) {
         <section>
           <h3>Evidence register</h3>
           <p>
-            Upload only verified CSVs.
-            Reference measurements stay separate from ledger totals.
+            Upload only verified CSVs. Reference measurements stay separate from
+            ledger totals.
           </p>
           <code>source,day,scope,unit,verified,kind,value</code>
           <Form

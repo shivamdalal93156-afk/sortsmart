@@ -22,10 +22,13 @@ import {
 import { api, Form, useData, message } from "./core";
 import Land from "./Land";
 import Evidence from "./Evidence";
-import Stats from "./Stats";
+import Check from "./Check";
+import { lazy, Suspense } from "react";
+const Stats = lazy(() => import("./Stats"));
 import Tasks from "./Tasks";
 import "./style.css";
 const nav: any = {
+  Check: ScanLine,
   Evidence: BookOpen,
   Overview: Home,
   Scanner: ScanLine,
@@ -45,6 +48,7 @@ const nav: any = {
 const pages: any = {
   admin: [
     "Overview",
+    "Check",
     "Evidence",
     "Impact",
     "Wards",
@@ -59,6 +63,7 @@ const pages: any = {
   worker: ["Overview", "Collections", "Reports"],
   household: [
     "Overview",
+    "Check",
     "Evidence",
     "Scanner",
     "Ledger",
@@ -84,6 +89,13 @@ const profile = (cfg: any) => [
 ];
 function App() {
   const path = useLocation().pathname.slice(1) || "Overview";
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    document.title =
+      (path === "Overview" ? "SortSmart" : path + " · SortSmart") +
+      " | Chalakudy";
+  }, [path]);
+  const [search, setSearch] = useState("");
   const [v, refresh] = useState(0),
     [me, user] = useState<any>(),
     [error, set] = useState("");
@@ -126,7 +138,7 @@ function App() {
         <header>
           <Link to="/">{brand}</Link>
           <nav>
-            <Link to="/about">About</Link>
+            <Link to="/Check">Photo check</Link>
             <Link to="/how">How it works</Link>
             <Link to="/guide">Waste guide</Link>
             <Link to="/Evidence">Local evidence</Link>
@@ -155,53 +167,85 @@ function App() {
                 : "Already registered? Sign in"}
             </Link>
           </section>
+        ) : path === "Check" ? (
+          <Check cfg={cfg} />
         ) : path === "Evidence" ? (
           <Evidence />
         ) : path === "guide" ? (
           <>
             <h2>Waste guide</h2>
+            <label className="guide-search">
+              Find a material or disposal instruction
+              <input
+                type="search"
+                placeholder="Try batteries, paper or food"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </label>
+            {!cfg.categories.some((c) =>
+              Object.values(c)
+                .join(" ")
+                .toLowerCase()
+                .includes(search.trim().toLowerCase()),
+            ) && (
+              <p role="status">
+                No match. Try a material name or ask your collector.
+              </p>
+            )}
             <div className="grid2">
-              {cfg.categories.map((c) => (
-                <section key={c.id}>
-                  <small>{c.stream}</small>
-                  <h3>{c.name}</h3>
-                  {c.instruction}
-                  <p>Avoid — {c.mistake}</p>
-                  <small>{c.source}</small>
-                </section>
-              ))}
+              {cfg.categories
+                .filter((c) =>
+                  Object.values(c)
+                    .join(" ")
+                    .toLowerCase()
+                    .includes(search.trim().toLowerCase()),
+                )
+                .map((c) => (
+                  <section key={c.id}>
+                    <small>{c.stream}</small>
+                    <h3>{c.name}</h3>
+                    {c.instruction}
+                    <p>Avoid — {c.mistake}</p>
+                    <small>{c.source}</small>
+                  </section>
+                ))}
             </div>
           </>
         ) : (
           <>
-            <div className="hero">
-              <div>
-                <small>CHALAKUDY / KERALA</small>
-                <h1>
-                  Sort at home.
-                  <br />
-                  <em>See the impact.</em>
-                </h1>
-                <p>
-                  Identify everyday waste, arrange a pickup and follow each
-                  batch through to verified recycling.
-                </p>
-                <div className="flex gap-3 flex-wrap">
-                  <Link to="/Evidence" className="btn">
-                    Try route check <ArrowRight size={18} />
-                  </Link>
-                  <Link to="/register" className="btn light">
-                    Register a household
-                  </Link>
+            {path !== "how" && path !== "about" && (
+              <div className="hero">
+                <div>
+                  <small>CHALAKUDY / KERALA</small>
+                  <h1>
+                    Sort at home.
+                    <br />
+                    <em>See the impact.</em>
+                  </h1>
+                  <p>
+                    Check a photo before sorting. Track what the collector
+                    accepts and see which materials reach a verified
+                    destination.
+                  </p>
+                  <div className="flex gap-3 flex-wrap">
+                    <Link to="/Check" className="btn">
+                      <ScanLine size={18} /> Check an item{" "}
+                      <ArrowRight size={18} />
+                    </Link>
+                    <Link to="/register" className="btn light">
+                      Register a household
+                    </Link>
+                  </div>
+                  <p className="privacy">No sign-in needed for a photo check</p>
                 </div>
+                <Land />
               </div>
-              <Land />
-            </div>
-            <h2>{path === "about" ? "About SortSmart" : "How it works"}</h2>
+            )}
+            <h2>How it works</h2>
             <p>
-              From household waste to measurable environmental impact. An
-              independent project for Chalakudy, designed to complement local
-              collection services.
+              SortSmart records each step separately. Only verified final
+              destinations count toward diversion.
             </p>
             <div className="grid3">
               {[
@@ -216,7 +260,7 @@ function App() {
                   "Weigh accepted and rejected material and audit sorting.",
                 ],
                 [
-                  "03 / Municipality",
+                  "03 / Reviewers",
                   "Verify the destination",
                   "Compare audited accuracy, contamination and verified diversion across wards.",
                 ],
@@ -266,11 +310,15 @@ function App() {
         <h2>
           {page === "Overview" ? "Welcome, " + me.name.split(" ")[0] : page}
         </h2>
-        {page === "Evidence" ? (
+        {page === "Check" ? (
+          <Check cfg={cfg} />
+        ) : page === "Evidence" ? (
           <Evidence />
         ) : me.role !== "worker" &&
           ["Overview", "Impact", "Wards"].includes(page) ? (
-          <Stats key={page} {...props} />
+          <Suspense fallback={<p role="status">Loading charts…</p>}>
+            <Stats key={page} {...props} />
+          </Suspense>
         ) : (
           <Tasks key={page} {...props} />
         )}

@@ -22,6 +22,66 @@ export function ModelReport({ evaluation: e }: any) {
           </section>
         ))}
       </div>
+      {e.india && (
+        <section className="india-card">
+          <small>INDIA / INDEPENDENT OF THE POOLED TEST</small>
+          <h3>How well does it handle outdoor waste?</h3>
+          <p>
+            On {e.india.specialist.n} labelled object crops from the IURWDD test
+            set, mostly photographed in West Bengal, the five-material
+            classifier identified {e.india.specialist.correct} correctly. The
+            comparison below restricts both models to the same five possible
+            answers.
+          </p>
+          {[
+            ["General model · five choices", e.india.restricted],
+            ["Trained on Indian crops", e.india.specialist],
+          ].map(([k, v]) => (
+            <div className="my-4" key={k}>
+              <b>
+                {k} · {pct(v.accuracy)}
+              </b>{" "}
+              · Macro F1 {v.macro_f1.toFixed(3)}
+              <div className="h-2 mt-2 rounded bg-stone-100">
+                <div
+                  className="h-2 rounded bg-emerald-700"
+                  style={{ width: pct(v.accuracy) }}
+                />
+              </div>
+            </div>
+          ))}
+          <p>
+            The full ten-class model scored {pct(e.india.general.accuracy)}.
+            Always guessing plastic would score{" "}
+            {pct(
+              e.india.matrix[4].reduce((a, b) => a + b, 0) /
+                e.india.specialist.n,
+            )}
+            . Class imbalance matters here.
+          </p>
+          <details>
+            <summary>Correct predictions by actual material</summary>
+            {e.india.classes.map((name, i) => (
+              <p key={i}>
+                {name} · {e.india.matrix[i][i]} /{" "}
+                {e.india.matrix[i].reduce((a, b) => a + b, 0)}
+              </p>
+            ))}
+          </details>
+          <p>
+            We supplied the object boundaries. This does not test automatic
+            detection, mixed bags or local households. Small class counts make
+            some estimates unstable.
+          </p>
+          <a
+            href="https://github.com/asfakali/IURWDD"
+            target="_blank"
+            rel="noreferrer"
+          >
+            IURWDD dataset and authors ↗
+          </a>
+        </section>
+      )}
       {e.triage && (
         <section style={{ background: "#eff6e4" }}>
           <small>HELD-OUT REPLAY / REVIEW POLICY</small>
@@ -300,8 +360,8 @@ export default function Evidence() {
           outcomes contribute to diversion.
         </p>
         <b>
-          Historical trends above predate this project. Model
-          scores never count as municipal impact.
+          Historical trends above predate this project. Model scores never count
+          as municipal impact.
         </b>
       </section>
       <section>

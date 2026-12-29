@@ -434,3 +434,199 @@ code {
     font-size: 11px;
   }
 }
+
+:focus-visible,
+.pick-actions label:focus-within {
+  outline: 3px solid #c28519;
+  outline-offset: 4px;
+}
+.public nav a:hover {
+  color: #287852;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.hero .privacy {
+  font-size: 14px;
+  margin: 14px 0 0;
+}
+.guide-search {
+  max-width: 520px;
+  margin: 0 0 26px;
+}
+.check-page {
+  margin: 36px auto;
+  max-width: 1120px;
+}
+.check-page h2 {
+  margin: 12px 0;
+}
+.check-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(315px, 1fr);
+  gap: 22px;
+  align-items: start;
+  margin-top: 26px;
+}
+.check-layout > div {
+  min-width: 0;
+}
+.check-page .drop {
+  text-align: center;
+  border: 2px dashed #829e8c;
+  background: #fffef7;
+  padding: 52px 18px;
+}
+.drop.over {
+  background: #e5f2ca;
+}
+.drop > svg {
+  margin: 0 auto 18px;
+  color: #307353;
+}
+.drop h3 {
+  font-size: 26px;
+}
+.pick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin: 24px 0;
+}
+.pick-actions label.btn {
+  flex: 0 1 auto;
+  font-size: 15px;
+  min-width: 0;
+  display: inline-flex;
+}
+.pick-actions input.sr-only {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+}
+.drop p {
+  font-size: 14px;
+  margin: 0;
+}
+.mode-panel {
+  background: var(--pine);
+  color: white;
+}
+.mode-panel p {
+  color: #e3ede8;
+}
+.mode-panel svg,
+.check-page a svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+.mode-panel small {
+  color: var(--lime);
+}
+.mode-panel button[aria-pressed="true"] {
+  background: var(--lime);
+  color: var(--pine);
+}
+.mode-panel .light {
+  background: #255647;
+  color: #fff;
+}
+.mode-panel button {
+  font-size: 14px;
+  padding: 10px 12px;
+}
+.check-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: start;
+}
+.check-row img {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 13px;
+  object-fit: contain;
+  background: #f2f5f2;
+}
+.check-row label {
+  margin: 12px 0;
+}
+.check-row button {
+  padding: 10px;
+}
+.check-row h3 {
+  margin-top: 12px;
+}
+.check-page [role="alert"] {
+  color: #8f371b;
+}
+@media (max-width: 900px) {
+  .check-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .check-layout > div {
+    display: contents;
+  }
+  .check-page .mode-panel {
+    order: -1;
+    padding: 16px;
+    margin: 0;
+  }
+  .check-page .mode-panel h3,
+  .check-page .mode-panel small {
+    display: none;
+  }
+  .check-page .mode-panel p {
+    font-size: 14px;
+    margin-bottom: 0;
+  }
+  .check-page .mode-panel .actions {
+    margin: 0;
+  }
+  .check-page .drop {
+    padding: 23px 12px;
+    margin: 8px 0;
+  }
+  .check-layout > div > * {
+    width: 100%;
+  }
+  .check-row {
+    grid-template-columns: 54px minmax(0, 1fr) auto;
+    gap: 9px;
+  }
+  .check-row label {
+    min-width: 0;
+  }
+  .check-page {
+    margin: 16px 0;
+  }
+  .public nav {
+    overflow: auto;
+    white-space: nowrap;
+    max-width: 100%;
+    padding-bottom: 6px;
+  }
+  .public header {
+    margin-bottom: 5px;
+    padding: 16px 0 8px;
+  }
+  .hero {
+    gap: 22px;
+  }
+  .hero h1 {
+    font-size: clamp(44px, 10vw, 60px);
+  }
+  .hero p {
+    font-size: 17px;
+  }
+  .hero .btn {
+    font-size: 14px;
+    padding: 12px;
+  }
+  .hero .scene {
+    max-height: 260px;
+  }
+}

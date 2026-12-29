@@ -211,18 +211,32 @@ export default function Stats({ cfg, page, me, v }: any) {
                   <small>
                     {admin ? "MUNICIPAL OVERVIEW" : "YOUR HOUSEHOLD"}
                   </small>
-                  <h2>{kg(n.diverted)} verified diversion</h2>
+                  <h2>
+                    {n.active
+                      ? kg(n.diverted) + " verified diversion"
+                      : admin
+                        ? "Waiting for household records"
+                        : "Start your waste record"}
+                  </h2>
                   <div>
                     {n.active
                       ? "Includes verified recycling, reuse and composting."
-                      : "No waste recorded during this period."}
+                      : admin
+                        ? "Check the dates and filters, or set up workers and collection schedules."
+                        : "Record a measured weight to start tracking what happens after pickup."}
                   </div>
                 </div>
                 <Link
                   className="btn lime"
-                  to={admin ? "/Verification" : "/Ledger"}
+                  to={
+                    admin ? (n.active ? "/Verification" : "/People") : "/Ledger"
+                  }
                 >
-                  {admin ? "Verify a batch" : "+ Log waste"}
+                  {admin
+                    ? n.active
+                      ? "Verify a batch"
+                      : "Manage people"
+                    : "+ Log waste"}
                 </Link>
               </div>
             )}
