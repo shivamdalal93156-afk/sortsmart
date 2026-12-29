@@ -1,0 +1,15 @@
+**/.env*
+**/node_modules/
+**/dist/
+**/__pycache__/
+**/*.log
+**/.pytest_cache/
+**/.venv/
+backend/waste.pt
+backend/training/
+research/
+*.zip
+*.csv
+*.md
+browser_test.py
+verify_local.py
