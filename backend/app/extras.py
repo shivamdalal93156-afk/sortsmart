@@ -1,4 +1,4 @@
-import csv, io, json, logging, os, uuid
+import csv, io, json, os, uuid
 from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
@@ -9,7 +9,7 @@ from .security import *
 from .seed import add
 from . import schemas as dto
 from .ml.preprocessing import clean
-from .ml.predictor import predict
+from .ml.scene import analyse
 from .ml.confidence import review
 from .ml.routes import routing
 
@@ -48,9 +48,12 @@ def route_check(rank):
 @extra.post("/check-item", dependencies=[Depends(limit)])
 def check_item(file: UploadFile, dry: bool = False):
     img, _ = read_item(file)
-    rank = predict(img, full=True, dry=dry)
-    check(bool(rank), "Model unavailable", 503)
-    return dict(item=rank[0], route=None if dry else route_check(rank), dry=dry)
+    items = [
+        dict(box=box, item=rank[0], route=None if dry else route_check(rank))
+        for box, rank in analyse(img, dry)
+    ]
+    single = items[0] if len(items) == 1 else {}
+    return dict(items=items, dry=dry, **single)
 
 
 @extra.post("/photos", dependencies=[Depends(limit)])
@@ -77,12 +80,24 @@ def image(id: int, s=Depends(db), u=Depends(current)):
 
 @extra.post("/scanner/predict", dependencies=[Depends(limit)])
 def scan(file: UploadFile, s=Depends(db), u=Depends(resident)):
-    img, p = store(file, s, u)
-    try:
-        rank = predict(img, full=True)
-    except Exception:
-        logging.exception("Model unavailable")
-        rank = []
+    img, raw = read_item(file)
+    items = []
+    for box, rank in analyse(img):
+        data = raw
+        if box != [0, 0, 1, 1]:
+            buf = io.BytesIO()
+            img.crop(tuple(round(a * b) for a, b in zip(box, img.size * 2))).save(
+                buf, "JPEG", quality=90
+            )
+            data = buf.getvalue()
+        p = add(s, Photo(owner=u.id, data=data))
+        items.append(dict(box=box, **save_prediction(s, p, rank)))
+    s.commit()
+    single = items[0] if len(items) == 1 else {}
+    return dict(items=items, **single)
+
+
+def save_prediction(s, p, rank):
     c = s.query(Category).filter_by(name=rank[0]["name"]).first() if rank else None
     rule = s.query(Rule).filter_by(category=c.id).first() if c else None
     x = add(
@@ -95,7 +110,6 @@ def scan(file: UploadFile, s=Depends(db), u=Depends(resident)):
             mode="Local MobileNetV3" if c else "Manual classification",
         ),
     )
-    s.commit()
     return dict(
         id=x.id,
         photo=p.id,

@@ -79,7 +79,8 @@ def test_flow(c):
     Image.new("RGB", (12, 12)).save(buf, "PNG")
     call("scanner/predict", files={"file": ("x.jpg", b"bad")}, code=422)
     x = call("scanner/predict", files={"file": ("x.png", buf.getvalue())})
-    call("scanner/feedback", dict(prediction=x["id"], category=2))
+    assert x == {"items": []}
+    assert call("check-item", files={"file": ("x.png", buf.getvalue())})["items"] == []
     entry = dict(category=2, weight=2, day=day, method="Handover")
     call("waste/records", dict(entry, weight=-1), code=422)
     path = "waste/records/" + str(call("waste/records", entry)["id"])
