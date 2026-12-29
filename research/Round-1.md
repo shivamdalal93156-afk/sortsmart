@@ -8,7 +8,11 @@ Chalakkudy Municipality reported 100% household coverage for dry waste pickup in
 
 We built a photo check for households and collectors with limited review time. The model can confuse cardboard with paper while still choosing the same dry collection route. A mix-up with food changes where the item belongs. SortSmart ranks photos by the combined model score for competing routes. After pickup, a household can see its collector’s note, contaminant weight and the change at the next audited handover for that material.
 
-On 2,109 held-out public examples, the upgraded classifier improved material accuracy from 89.81% to 94.31%. Of 120 label mistakes, 61 crossed our proposed route boundaries. With 105 checks, sorting by material uncertainty flagged 26 of those 61. Sorting by route uncertainty flagged 41. Twenty route errors still fell outside that queue. These results measure review priority. Local corrections, saved time and kilograms recovered remain unmeasured.
+The before-and-after feature records a participant’s first decision, reveals advice and records the final choice. An independent reviewer then sees the photos with all answers hidden. We count changes toward and away from their assessment. An uncertain reviewer can abstain. No household outcomes have been collected yet.
+
+On 2,109 public test examples, material accuracy rose from 94.31% to 95.59%. Among 93 material errors, 51 would change the proposed route. At 105 checks, the two rankings flagged 24 versus 33 of those 51. Eighteen remained outside the route-based queue.
+
+Performance was weaker outdoors. On 433 cropped Indian test items, the general model identified 253 correctly. When explicitly limited to five dry materials, the general model got 272 right and a specialist trained on Indian crops got 353 right. Always guessing plastic would get 336 right. This separate experiment cannot establish local household accuracy.
 
 Our proposed field trial pairs handovers from the same households and compares contaminant kg per 100 kg of audited dry material. Only destination evidence can support diversion claims. The prototype runs locally on ordinary computers.
 
@@ -18,14 +22,14 @@ Our proposed field trial pairs handovers from the same households and compares c
 
 |Checks allowed|Lowest material confidence|Highest route uncertainty|Additional route errors flagged|
 |---:|---:|---:|---:|
-|105|26|41|15|
-|210|42|49|7|
-|421|54|57|3|
-|632|59|60|1|
-|843|61|61|0|
-|1,054|61|61|0|
+|105|24|33|9|
+|210|34|42|8|
+|421|45|49|4|
+|632|48|50|2|
+|843|50|51|1|
+|1,054|51|51|0|
 
-The advantage narrows as more reviews are available. The 105-item example illustrates the lowest tested budget. The benchmark reuses a public test partition from the previous model. Outdoor litter remained at 29/42 correct on TACO. The assumed routes require local confirmation.
+The advantage narrows as more reviews are available. The 105-item example illustrates the lowest tested budget. The benchmark reuses a public test partition from the previous model. Outdoor litter improved from 29/42 to 31/42 correct on TACO. The assumed routes require local confirmation.
 
 ## Why this problem fits the track
 
@@ -55,4 +59,4 @@ Kerala State Pollution Control Board, annual reports on implementation of Solid 
 
 ## Reviewer demo
 
-Open Local evidence, choose a review budget and compare both queues. Try two individual item photos without signing in. Show the published coverage trend and the tonnage discrepancy. Explain which measurements require future collector audits. Never invent a pickup or destination receipt for the pitch.
+Open Local evidence, choose a review budget and compare both queues. Open Photo check → Before & after. Have a reviewer independently judge two real items. Label this a live exercise. Show the published coverage trend and the tonnage discrepancy. Explain which measurements require future collector audits. Never invent a pickup or destination receipt for the pitch.

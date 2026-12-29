@@ -5,11 +5,11 @@ From household waste to measurable environmental impact.
 
 ## Hosted application
 
-[Open SortSmart](https://sortsmart-chalakudy.vercel.app/) · [Public photo check](https://sortsmart-chalakudy.vercel.app/#/Evidence)
+[Open SortSmart](https://sortsmart-chalakudy.vercel.app/) · [Public photo check](https://sortsmart-chalakudy.vercel.app/#/Check)
 
 Vercel builds the React client and serves FastAPI under /api. Production uses a separate Neon Postgres database via psycopg2. The first invocation acquires a database lock to initialise the schema. Supply DATABASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD and a strong JWT_SECRET as production secrets. Never commit environment files. The ONNX graph is exported from the same checkpoint as the local PyTorch model. From backend run **python -m training.export DATA** with the original data and ONNX installed. It checks the output against PyTorch on a held-out photo.
 
-The public checker processes single-item images in memory. Signed-in scanner images are stored in the database. Avoid personal or identifying images. Services are subject to free usage limits. Collection tasks are internal requests to staff enrolled by the project administrator. There is no municipal dispatch integration. Operators must confirm local acceptance rules and pickup schedules before onboarding.
+See [India benchmark and review protocol](research/India.md) for limitations and interpretation. The public checker processes single-item images in memory. Signed-in scanner images are stored in the database. Avoid personal or identifying images. Services are subject to free usage limits. Collection tasks are internal requests to staff enrolled by the project administrator. There is no municipal dispatch integration. Operators must confirm local acceptance rules and pickup schedules before onboarding.
 
 ## Run the installed real-data workspace
 
@@ -20,7 +20,7 @@ Use PowerShell in this folder. The launcher checks the dedicated local database 
 Select-String -Path backend/.env -Pattern '^ADMIN_PASSWORD='
 ```
 
-Open [Route check and local evidence](http://127.0.0.1:5173/#/Evidence). No credentials are required there. The public photo check performs inference in memory. The signed-in household scanner stores photos privately. Avoid identifiable images. Read [the research and novelty assessment](research/Innovation.md).
+Open [Photo check](http://127.0.0.1:5173/#/Check). No credentials are required there. The public photo check performs inference in memory. The signed-in household scanner stores photos privately. Avoid identifiable images. Read [the research and novelty assessment](research/Innovation.md).
 
 The installed administrator is admin@sortsmart.local with the locally generated password shown by the command above. Keep .env private. Real mode starts with municipal ward names and no resident data. Schedules remain unconfirmed. No external pickup service is connected. Only enter authorized real observations. The old test database is isolated. Automated demo fixtures remain for regression testing only.
 

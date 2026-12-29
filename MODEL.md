@@ -1,6 +1,6 @@
 # Local inference and training record
 
-The ten-category waste classifier ships in backend/waste.pt. Its evaluation is in backend/evaluation.json. Backend dependencies include CPU-capable PyTorch and torchvision. No external inference account is necessary. Restart the API after replacing either model. The local assistant uses an extractive approach with topic matching and a quantized [MiniLM encoder](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) to retrieve guidance for questions that do not match explicit keywords. It returns the stored instruction or a role-scoped calculation. It cannot verify government policies or receipts. Schedules and guidance in the demo are examples.
+The current ten-category classifier uses backend/waste.pt and backend/neighbors.npz. The portable graph includes the neighbor bank. The separate five-class Indian classifier uses dry-model.npz. Its evaluation is in backend/evaluation.json. Backend dependencies include CPU-capable PyTorch and torchvision. No external inference account is necessary. Restart the API after replacing either model. The local assistant uses an extractive approach with topic matching and a quantized [MiniLM encoder](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) to retrieve guidance for questions that do not match explicit keywords. It returns the stored instruction or a role-scoped calculation. It cannot verify government policies or receipts. Schedules and guidance in the demo are examples.
 
 ## Training inputs
 
@@ -46,6 +46,13 @@ python -m training.upgrade DATA
 
 Keep a copy of the bundled checkpoint before re-training. The original training/train.py is an alternative fine-tuning experiment and does not reproduce the shipped metrics. The assistant assets come from the sentence-transformers/all-MiniLM-L6-v2 repository, files tokenizer.json and onnx/model_quint8_avx2.onnx. The latter is stored as semantic/encoder.onnx. The bundled variant targets x86 CPUs with AVX2 support.
 
-## Fixed-split results
+## Earlier dual-network results, preserved in research/dual.json
 
 Selected epoch 18, temperature 2.0. Validation macro F1 was 0.9298. Test macro F1 moved from 0.8880 to 0.9333. Correct labels rose from 1,894 to 1,989 out of 2,109. The fixed manual review rule flagged 960 examples including 105 of the 120 wrong materials. Fifteen label mistakes went unflagged. The independent review-budget experiment in research/Innovation.md uses six routes and counts 61 route errors. On TACO both models got 29/42 correct. No municipal photographs or synthetic waste weights were used in this comparison.
+
+
+## Current general model
+
+Frozen dual features from each image and flip are averaged, normalised, centred and projected to 256 components. Neighbour voting uses cosine similarity against 10,538 training vectors. The nearest 48 vote with softmax width 0.03. Validation selected 40% neighbour vote and 60% original dual probabilities from three widths and six mixing weights. No test vectors are in the index. The separate head ensemble trial yielded 1,988 correct, so it was not adopted. Reusing the benchmark for development limits the strength of any comparison.
+
+The current test result is 2,016/2,109 (95.59%), macro F1 0.9471. The manual screen flagged 986 items including 83 of 93 material errors. Ten escaped that screen. The separate route replay uses a different metric and is documented in research/Round-1.md. See [Indian evaluation and reproduction](research/India.md) for the remaining training commands. Run the earlier training steps in a scratch checkout since training.upgrade writes earlier results.
