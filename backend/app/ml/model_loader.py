@@ -25,4 +25,8 @@ def load():
     else:
         net = network(len(data["classes"]))
     net.load_state_dict(data["state"])
+    if data.get("dual") and Path("neighbors.npz").exists():
+        from .dual import Retrieval
+
+        net = Retrieval(net, "neighbors.npz")
     return net.eval(), data["classes"]

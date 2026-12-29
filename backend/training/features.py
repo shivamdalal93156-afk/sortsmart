@@ -2,7 +2,7 @@
 
 import json, hashlib, zipfile, io, sys
 from pathlib import Path
-from PIL import Image, ImageOps
+from PIL import Image
 import numpy as np, torch, torchvision as tv
 
 torch.set_num_threads(6)

@@ -1,7 +1,7 @@
 """From backend run python -m training.fit PATH_TO_FEATURES. All crops and flips of a photograph stay together."""
 
 from pathlib import Path
-from collections import defaultdict, Counter
+from collections import defaultdict
 import sys, json, torch, numpy as np, torchvision
 from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.metrics import classification_report, confusion_matrix, f1_score
