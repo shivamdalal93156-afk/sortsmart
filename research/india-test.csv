@@ -1,0 +1,434 @@
+frame,annotation_index,label,old_general,new_general,restricted_general,specialist
+test/IMG20220519152823_jpg.rf.311c51c04c0f54dfcffe567d7099a45c.jpg,2,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG20220519152950_jpg.rf.ce72debe20942828a13c5c8a70301e5c.jpg,0,Paper,Paper,Paper,Paper,Paper
+test/IMG20220519153136_jpg.rf.0bbbe076488609b1637705c49d9fbf56.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG20220519153346_jpg.rf.40a0a125331771dd554b60ce1fd705f9.jpg,0,Plastic,Sanitary Waste,Sanitary Waste,Plastic,Plastic
+test/IMG20220519153441_jpg.rf.11ee89e6d9159f4e8e016d598bfc4965.jpg,0,Cardboard,Cardboard,Paper,Paper,Paper
+test/IMG20220523102809_jpg.rf.2e7d49a1f9bd793bfd4c636115c7a57f.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/IMG20220523103205_jpg.rf.0d2c86f185003b16883aac2f43eee07d.jpg,0,Paper,Cardboard,Cardboard,Cardboard,Cardboard
+test/IMG20220523103311_jpg.rf.49899cb4437d245f03358821093756bc.jpg,0,Paper,Sanitary Waste,Metal,Metal,Paper
+test/IMG20220523103327_jpg.rf.8f8938e0fc5192779fdf965da624b568.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG20220523103429_jpg.rf.76864b2b521e59871eed7224c0a4e67c.jpg,0,Paper,Paper,Paper,Paper,Paper
+test/IMG20220523104306_jpg.rf.141aa48724c05b64333866a2c2147948.jpg,0,Cardboard,Electronic Waste,Electronic Waste,Cardboard,Plastic
+test/IMG20220523134525_jpg.rf.18318342dffce1cb7e30e50a153c99dc.jpg,1,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG20220523134654_jpg.rf.13737e5f4793d9d9aac4050cefada8df.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG20220523134715_jpg.rf.4ed2ab37e7bf461aae4b7a73b9840c95.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG20220523134726_jpg.rf.f4b7084ded86bf67b981398cc680b1a4.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG20220523140508_jpg.rf.c868aa212e14bd5d13c351328dcfa8be.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG20220523140512_jpg.rf.600ea196d9400b71eb8d70f68a9a1938.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG20220523140841_jpg.rf.f9ce662fe8387bf7f40aeb3e3f65756d.jpg,0,Plastic,Paper,Paper,Paper,Plastic
+test/IMG20220523140919_jpg.rf.fdcd4e2066244ff47d0dd75e07381fa9.jpg,6,Plastic,Metal,Metal,Metal,Plastic
+test/IMG20220523141240_jpg.rf.7b64d8bd4ab642135390a906be0f4e46.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG20220523141401_jpg.rf.3266625634571e665cd36c8695d86e4e.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG20220524085238_jpg.rf.bbec45fbb2973533af0f3379611c59bd.jpg,3,Paper,Sanitary Waste,Plastic,Plastic,Paper
+test/IMG20220524085255_jpg.rf.f85cbe290bd1c832abb466dc3d61f7a5.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/IMG20220524085341_jpg.rf.2c4e0e5da50085670a925568880fdbeb.jpg,10,Plastic,Paper,Paper,Paper,Plastic
+test/IMG20220524102842_jpg.rf.57ce4efc9ea69bafe78f5a2c340bfbdd.jpg,0,Plastic,Sanitary Waste,Sanitary Waste,Paper,Plastic
+test/IMG20220524142136_jpg.rf.12f64ab090e7fb1670a1e7e0e4be587a.jpg,0,Plastic,Electronic Waste,Electronic Waste,Cardboard,Paper
+test/IMG20220524142255_jpg.rf.ab9d7376139f105c8cc4f07de55f298d.jpg,0,Plastic,Organic / Biodegradable,Organic / Biodegradable,Plastic,Plastic
+test/IMG20220524142338_jpg.rf.a9f77ebb7d2fd571860389b923f842a2.jpg,4,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG20220527095747_jpg.rf.157c7de88d9a26921d7605338f15dec9.jpg,0,Cardboard,Cardboard,Cardboard,Cardboard,Paper
+test/IMG20220527095808_jpg.rf.573c055ae8ac81ecfe6eef2e0fb458ca.jpg,0,Paper,Paper,Cardboard,Cardboard,Cardboard
+test/IMG20220527100100_jpg.rf.bad634de848a3a04903aebf2b219d5ea.jpg,0,Cardboard,Cardboard,Cardboard,Cardboard,Cardboard
+test/IMG20220527100143_jpg.rf.ef4cd7795b24e701ad6eb381220b3cb6.jpg,0,Cardboard,Paper,Paper,Paper,Paper
+test/IMG20220527100315_jpg.rf.aea7fe5aed8389df1783587c949fce11.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG20220527100404_jpg.rf.92710ee161cd4c75f9a400261c7a959f.jpg,0,Paper,Plastic,Plastic,Plastic,Paper
+test/IMG20220527100406_jpg.rf.cd1851a0564628cb2f19d7ac882482ea.jpg,0,Paper,Paper,Paper,Paper,Plastic
+test/IMG20220527100409_jpg.rf.f21fd71b4a2a28cfccbed82a3741fadc.jpg,0,Paper,Metal,Metal,Metal,Paper
+test/IMG20220527100501_jpg.rf.b87a4a6cc4536b78c395c7248b0382e0.jpg,1,Paper,Plastic,Plastic,Plastic,Paper
+test/IMG20220527122742_jpg.rf.edb7e1a7c147a88e5bdd0fe03237512e.jpg,0,Plastic,Paper,Cardboard,Cardboard,Plastic
+test/IMG20220527130844_jpg.rf.bb9299bf232c7ccf63b9bca3719a9c16.jpg,5,Plastic,Plastic,Metal,Metal,Plastic
+test/IMG20220527130906_jpg.rf.a5ea2eb7cb19c6d21922c849bc9953ee.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG20220527130912_jpg.rf.af1db23a574799fe173ea65788a71f13.jpg,0,Paper,Hazardous Waste,Hazardous Waste,Paper,Plastic
+test/IMG20220527131200_jpg.rf.158166c0a106d9b18dcd1373f4a6aa20.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG20220527131237_jpg.rf.9d319dddbbafc48e62243f5852ed8064.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG20220527131256_jpg.rf.c21ba25e232cd05715371a1f5cb4e2d8.jpg,3,Plastic,Cardboard,Cardboard,Cardboard,Cardboard
+test/IMG20220527131303_jpg.rf.d17365ba58934f87fdfbe853725efc3c.jpg,2,Plastic,Plastic,Plastic,Plastic,Paper
+test/IMG20220527131305_jpg.rf.1bdc8f0853c75df32e75fcb17c4f6ea2.jpg,0,Plastic,Paper,Paper,Paper,Plastic
+test/IMG20220527131407_jpg.rf.6e3397bc1bbc245f7c25686522d4c138.jpg,0,Plastic,Paper,Paper,Paper,Plastic
+test/IMG20220527131412_jpg.rf.fb6d780bb6478928796f54f9af66db71.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG20220527131524_jpg.rf.86e317fd45be06f648ff55724a18e5f8.jpg,0,Plastic,Paper,Paper,Paper,Plastic
+test/IMG20220527132147_jpg.rf.bbd7ebe72d5ffeb96dbcab9bba244b45.jpg,7,Paper,Cardboard,Cardboard,Cardboard,Cardboard
+test/IMG20220527132334_jpg.rf.03a13752095cc0ce3651c0d80d754c83.jpg,2,Plastic,Sanitary Waste,Plastic,Plastic,Plastic
+test/IMG20220527132356_jpg.rf.60db634d3929727b05af0b4b241429e2.jpg,0,Plastic,Paper,Paper,Paper,Plastic
+test/IMG20220527132417_jpg.rf.bcbf0a2eabbccc68237bcc451c6802a7.jpg,0,Paper,Plastic,Plastic,Plastic,Plastic
+test/IMG20220527132652_jpg.rf.214221dcb979e23101a3c5b276da4f8e.jpg,2,Cardboard,Cardboard,Cardboard,Cardboard,Cardboard
+test/IMG20220528181008_jpg.rf.dfdc9798a7f9187600ac428896970491.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG20220529210627_jpg.rf.7440e361f0bf7821e128e7ff194fed38.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/IMG20220529210850_jpg.rf.90e9ae04259a86ca9421eff4e6c7c705.jpg,0,Plastic,Plastic,Plastic,Plastic,Paper
+test/IMG20220529210853_jpg.rf.ea27c1f0af832b7964afcc060704d6b7.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG20220529210911_jpg.rf.81347d1eaffdd036216901a4bbb91699.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG20220603182318_jpg.rf.8f55a2b8acae2d03ceb909f6e0769ca5.jpg,0,Cardboard,Cardboard,Cardboard,Cardboard,Cardboard
+test/IMG20220603182508_jpg.rf.1db1dc893e658ef58162b7e887849efa.jpg,1,Cardboard,Sanitary Waste,Sanitary Waste,Paper,Plastic
+test/IMG20220603182522_jpg.rf.ddd67a6d9f9bfbd9eaafe23f7cbf6d96.jpg,1,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG20220603182803_jpg.rf.d4ddbb0399ed9ec109cf69f97c1bf04a.jpg,3,Cardboard,Cardboard,Cardboard,Cardboard,Plastic
+test/IMG20220603183747_jpg.rf.854b21f8bf2f8a0c52a27ce86cf43f6b.jpg,3,Paper,Electronic Waste,Electronic Waste,Plastic,Plastic
+test/IMG20220603183825_jpg.rf.1307d20eb6c0d1af1321c41693563576.jpg,1,Plastic,Sanitary Waste,Sanitary Waste,Paper,Plastic
+test/IMG_20220519_153251_jpg.rf.22fd138b7ea0e928b0d6e0ff1ab1f460.jpg,0,Cardboard,Cardboard,Paper,Paper,Cardboard
+test/IMG_20220519_153555_jpg.rf.c89d7aea6985d3c263d46513e2aefd31.jpg,0,Plastic,Plastic,Plastic,Plastic,Glass
+test/IMG_20220519_153807_jpg.rf.0f2e640c9dbde5781f0cde111873e9f5.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220519_154058_jpg.rf.ae15732463adc15842fa2843e39e91a8.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220519_154130_jpg.rf.8ff4f060f0ad8af20dbb5224cca65055.jpg,5,Plastic,Cardboard,Cardboard,Cardboard,Glass
+test/IMG_20220519_154505_jpg.rf.be3e814545cdc4cbeee82cf12f683a01.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220519_154509_jpg.rf.ce15b3ec34c2f55b3a3e581f161ab7e0.jpg,0,Plastic,Plastic,Electronic Waste,Plastic,Plastic
+test/IMG_20220519_154735_jpg.rf.13b556fa332ddc9cbef09c5c08c016af.jpg,0,Plastic,Paper,Paper,Paper,Cardboard
+test/IMG_20220519_155040_jpg.rf.02e2a18a6b294ea84bc3c329bc39d930.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220519_155050_jpg.rf.ceead27cda8f37fd1c1596c8f04ab29a.jpg,0,Cardboard,Cardboard,Cardboard,Cardboard,Cardboard
+test/IMG_20220519_155454_jpg.rf.55c1f11475272e9160f72d42fa1e9b3b.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220519_155532_jpg.rf.945d6b2978ca12e3dbd53d0f33fbbd52.jpg,0,Plastic,Paper,Paper,Paper,Paper
+test/IMG_20220519_155736_jpg.rf.06ad2a3cde113df8e8ee5d5feb477f74.jpg,2,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220519_155852_jpg.rf.3847e33e2f9eb124de32afdb76ab63ac.jpg,0,Plastic,Metal,Metal,Metal,Plastic
+test/IMG_20220519_161120_jpg.rf.972a4be2b3f88f21c15e9ce86f1cff92.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220519_161323_jpg.rf.ccdaae4d361a4ec75e00ff91fca9ab3b.jpg,0,Cardboard,Plastic,Plastic,Plastic,Cardboard
+test/IMG_20220523_172713_jpg.rf.5a6921838f52d6a340610b715f050fb0.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220523_173038_jpg.rf.aff681d591fc60d0a7f7e3adababaf80.jpg,0,Cardboard,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220523_173047_jpg.rf.12cf0cc54910d68d34fbc11a76fb11a0.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220523_173113_jpg.rf.9e29dddc0c0cb254dce2a4283936a599.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220526_154454_jpg.rf.832c5b78c09da47ca99fdae15c581994.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220526_154911_jpg.rf.ef291375b6969d7059d6d98e6dcdc9d9.jpg,0,Paper,Paper,Paper,Paper,Paper
+test/IMG_20220526_155009_jpg.rf.735f6c7950fc4d02186abf76a363dd1e.jpg,1,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220526_155228_jpg.rf.f09032d67c4849e84dcd2eaab4fcf1f2.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220526_155405_jpg.rf.8dc7f20ab23a6310866f8cd5548c4268.jpg,0,Cardboard,Metal,Metal,Metal,Cardboard
+test/IMG_20220529_103212_jpg.rf.ecff3219d9bae753a50d5481abb57a52.jpg,0,Plastic,Sanitary Waste,Sanitary Waste,Cardboard,Plastic
+test/IMG_20220529_105435_jpg.rf.e0ed83c07ba81ff5c92c16f731bb55fe.jpg,0,Plastic,Glass,Glass,Glass,Plastic
+test/IMG_20220530_103001_jpg.rf.327ec007787ff36666b87721b8630df9.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220530_105128_jpg.rf.c32ac6d3b0070685daae15b65b3c5c2d.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/IMG_20220530_172603_jpg.rf.ac5a1c36775df63c2f41fc433892e6e7.jpg,0,Glass,Metal,Glass,Glass,Glass
+test/IMG_20220530_172623_jpg.rf.bdafc27b079284aa93370357d8908177.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220530_172828_jpg.rf.1f92855fdc996c5aa7b3991f8b147ed6.jpg,1,Paper,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220530_172842_jpg.rf.77d777c53fc016c1cc94f27b3bb749e0.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220530_172903_jpg.rf.44af98c6310a4394c754882ae2ff7ad0.jpg,4,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/IMG_20220530_172940_jpg.rf.1eb31cf05cf0d9803a41212507315037.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220530_173018_jpg.rf.aa4753e03d9f69ec60a4ee573657dc2d.jpg,0,Paper,Sanitary Waste,Sanitary Waste,Plastic,Paper
+test/IMG_20220531_132717_jpg.rf.9e37711b159d1c850dd1ed0d6de2b42b.jpg,0,Plastic,Cardboard,Plastic,Plastic,Plastic
+test/IMG_20220531_164930_jpg.rf.63af0e5eb5bf226f5a1f5f3dd3be4bd3.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220531_164948_jpg.rf.91c6e4c94c2b6bacb74dbf58ed7ca7d7.jpg,2,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220531_165032_jpg.rf.872a40753ff3b68a59de1af0e889df67.jpg,0,Plastic,Plastic,Plastic,Plastic,Glass
+test/IMG_20220531_165225_jpg.rf.79d72d93ef25420aca00cf91d3d9ee2d.jpg,2,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220531_165255_jpg.rf.74a1cdd21e1eca8797d8dcddccc19552.jpg,0,Paper,Paper,Paper,Paper,Paper
+test/IMG_20220531_170126_jpg.rf.c6ed1a1dc14888358c3e01305e20a607.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220531_170301_jpg.rf.84343a3cac533fa576f9834a6633482e.jpg,0,Plastic,Plastic,Plastic,Plastic,Glass
+test/IMG_20220531_170557_jpg.rf.1a965b0e82f4cff4223be8cab83ff7cd.jpg,1,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220531_170615_jpg.rf.d2dba794e1d7160675b5a4523c780b9f.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220531_170635_jpg.rf.1cacb6f78eed50d396dc6e24e43d1465.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220531_170948_jpg.rf.ba0f269529af03ee33aa8d502503b6f4.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220531_171042_jpg.rf.82fcb2f95c857f735a3109ccc4f71626.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220531_171116_jpg.rf.cf5d2aecb3a1a94b99eb4be63b3bf96a.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220531_171217_jpg.rf.5de62b9c8f42cff833148e221945426c.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220531_171421_jpg.rf.c8946f7992f40bdb7f1af4ff1fa32d4b.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220531_171719_jpg.rf.8911ab84ab05507775410c840fb5b2e2.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220531_171743_jpg.rf.74be34833b1779a25e302454a6696af3.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220531_171849_jpg.rf.b479276e08a4c35683cebf304b71c237.jpg,0,Plastic,Electronic Waste,Plastic,Plastic,Plastic
+test/IMG_20220531_172322_jpg.rf.b671e2b8d8081b5cda1669b8d1d3f45e.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220531_172821_jpg.rf.e46ee5807e8674cf1654b057ba66d3a2.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220531_172921_jpg.rf.0b848d5532c994ceabba7682fb1173f7.jpg,0,Cardboard,Plastic,Plastic,Plastic,Cardboard
+test/IMG_20220531_173033_jpg.rf.e47ca4a9c22c8388dda6ce8748ba11cc.jpg,1,Glass,Glass,Glass,Glass,Plastic
+test/IMG_20220531_173123_jpg.rf.c3ac2083f73156c9d1b649cedfccc89c.jpg,1,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220531_173158_jpg.rf.08f8fed9799f4d7b10a8edbc67840337.jpg,0,Plastic,Plastic,Metal,Metal,Glass
+test/IMG_20220531_173708_jpg.rf.396d3197ddf3459529d90af289212f8c.jpg,0,Glass,Cardboard,Plastic,Plastic,Plastic
+test/IMG_20220531_173742_jpg.rf.7310f7f6fb6beafb90793f34f93ad702.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220531_173911_jpg.rf.56d91663e7d6b9218f1b3095cb55bb4b.jpg,0,Glass,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220531_174310_jpg.rf.f869531cb6344db2346240ccbc1f4438.jpg,0,Glass,Metal,Metal,Metal,Glass
+test/IMG_20220531_174718_jpg.rf.87412f7e4f951aa754d7d29602f75f17.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220531_174726_jpg.rf.5b65bf56b8d67b99b229409a19e6947f.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/IMG_20220531_175153_jpg.rf.2efd519661bf1d02175de003686fd440.jpg,0,Cardboard,Plastic,Plastic,Plastic,Cardboard
+test/IMG_20220531_175159_jpg.rf.752f393b3d3f9beea9ebb08f754293f8.jpg,0,Plastic,Sanitary Waste,Sanitary Waste,Metal,Plastic
+test/IMG_20220531_175311_jpg.rf.9c2746800240906b540594bdd0b7618a.jpg,1,Cardboard,Metal,Metal,Metal,Cardboard
+test/IMG_20220531_175435_jpg.rf.25a9206a2360545dcd748cb596695f29.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220601_141855_jpg.rf.f7fadc58acbc8a0ea32b6b0e046de073.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220601_141927_jpg.rf.6abac27ff5ae47ceb3ee453a6bfd5260.jpg,1,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220601_141955_jpg.rf.35f1de04dc057a505b6e26913ba5b7e9.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220601_142222_jpg.rf.178d4eecfe5cb07fcc5275aed731e62c.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220601_142404_jpg.rf.1d2620d07890a4d081d7648270c6edb5.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220601_142516_jpg.rf.fe7b54861bdb1ef86536491188150e1b.jpg,0,Plastic,Sanitary Waste,Sanitary Waste,Plastic,Plastic
+test/IMG_20220601_142554_jpg.rf.d56aa6f764d17a0ef780a7bcf5f39989.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220601_142641_jpg.rf.417a1a09707103ce9ec807c21c57c842.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Paper
+test/IMG_20220601_143341_jpg.rf.e39e2d23eb521bd71bd94cc33b3d95d2.jpg,0,Paper,Electronic Waste,Electronic Waste,Paper,Paper
+test/IMG_20220601_143528_jpg.rf.3cdb80f704e61992d7bf549f53782828.jpg,2,Paper,Plastic,Plastic,Plastic,Paper
+test/IMG_20220601_143542_jpg.rf.a28416675c68c949cca0964395f264aa.jpg,3,Plastic,Paper,Paper,Paper,Paper
+test/IMG_20220601_143551_jpg.rf.f3a756faca05fe630619cc8b21559545.jpg,1,Paper,Cardboard,Plastic,Plastic,Plastic
+test/IMG_20220601_143938_jpg.rf.82e54e3e537791e094252dedf17a9a22.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/IMG_20220603_131931_jpg.rf.7e96fdfbfc77a9b0030fe70807331c26.jpg,0,Plastic,Cardboard,Metal,Metal,Plastic
+test/IMG_20220603_132009_jpg.rf.74869ce8fb583774b79bcd93a3e5a10d.jpg,2,Cardboard,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220603_132639_jpg.rf.fcdcdbaba15af6f44c06c01a48bdc92b.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220603_132703_jpg.rf.b6a25495f09124a32da804765001a706.jpg,2,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220603_132729_jpg.rf.b0adad91cdabaa578c7a7ba69eeb6404.jpg,3,Cardboard,Paper,Paper,Paper,Paper
+test/IMG_20220603_132900_jpg.rf.9035d4f9ea7ea6dc9207ed4cc48f2d50.jpg,0,Plastic,Plastic,Organic / Biodegradable,Plastic,Plastic
+test/IMG_20220605_191534_jpg.rf.512976ffc59ff18d5189a09446324862.jpg,0,Plastic,Paper,Paper,Paper,Plastic
+test/IMG_20220606_131916_jpg.rf.3cc767c2382d6d0e8e52aea49905cb9f.jpg,3,Paper,Paper,Paper,Paper,Plastic
+test/IMG_20220606_132531_jpg.rf.a817053c1a2888fa0609dd0a87c99143.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220607_083554_jpg.rf.8f23f92d720899ce603252ac9880ae89.jpg,0,Cardboard,Cardboard,Cardboard,Cardboard,Cardboard
+test/IMG_20220607_083729_jpg.rf.a5812565c60bf924910776451b476f9d.jpg,0,Plastic,Plastic,Paper,Paper,Plastic
+test/IMG_20220607_205142_jpg.rf.e217f642f281611d93d2a463bb6930ce.jpg,1,Plastic,Plastic,Electronic Waste,Plastic,Plastic
+test/IMG_20220607_210033_jpg.rf.26ea06e177a5ca0522906ac8884b3ca2.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220607_210233_jpg.rf.76b245624a0c44e773dbe301cd9c0af0.jpg,0,Cardboard,Paper,Paper,Paper,Paper
+test/IMG_20220607_211456_jpg.rf.2f3819aa317a422fc9341d705abebe6c.jpg,0,Cardboard,Electronic Waste,Electronic Waste,Paper,Cardboard
+test/IMG_20220607_211533_jpg.rf.69b01b59f6d5d7758bc3de1e261d2f6c.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Paper
+test/IMG_20220607_211549_jpg.rf.f01da6602dad30cb3f3c19125f3a193a.jpg,2,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220607_211609_jpg.rf.cf62aaa5a58fa34a0b01524da28aabb8.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/IMG_20220607_211620_jpg.rf.ea9f1f88540d4c3abe2a7b20c62dd54e.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220607_212003_jpg.rf.7a609aec9e7bda01ec85f7ffcb0249b3.jpg,0,Cardboard,Cardboard,Sanitary Waste,Cardboard,Cardboard
+test/IMG_20220607_212013_jpg.rf.3c5dafa22b8cb1d750036e6007e978db.jpg,0,Paper,Cardboard,Cardboard,Cardboard,Cardboard
+test/IMG_20220607_212725_jpg.rf.89e127b9725ab8cbe88a840f590bf641.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220607_212752_jpg.rf.8d139495ed38f6c3672fba3bba6b27a2.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220607_213112_jpg.rf.059f97e57834bce9525ab5584719541b.jpg,3,Cardboard,Cardboard,Cardboard,Cardboard,Cardboard
+test/IMG_20220607_213153_jpg.rf.bc02398743ea5109756b10969f7ab8d5.jpg,0,Plastic,Paper,Paper,Paper,Plastic
+test/IMG_20220607_213741_jpg.rf.81242489ae16526889d1afee933b0505.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220607_213903_jpg.rf.2e82212d2dd19fd9f08406d7638f4c77.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220607_214825_jpg.rf.85fc4f148d003658b335ad41d90916c4.jpg,0,Plastic,Plastic,Metal,Metal,Plastic
+test/IMG_20220607_214833_jpg.rf.f47fc150ce388eecbcf0ac2ab513d43e.jpg,0,Paper,Sanitary Waste,Sanitary Waste,Plastic,Plastic
+test/IMG_20220607_214854_jpg.rf.12172e49cd4b325ece392de48b637ae6.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220607_215023_jpg.rf.730f92d93d6ae923586ba808b3de944f.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220607_215251_jpg.rf.fa1f488d2680f78b3d9272c6e8b81bc3.jpg,2,Paper,Paper,Sanitary Waste,Paper,Paper
+test/IMG_20220609_131257_jpg.rf.1d4778e9f1557c794e45a9895245be3c.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220609_132721_jpg.rf.93b8ebb671708a051715404efa00b727.jpg,1,Plastic,Paper,Paper,Paper,Plastic
+test/IMG_20220609_140824_jpg.rf.3799a58df202fb9d689c9838908c8371.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220609_140956_jpg.rf.d66670abcb55c4455ccc180c54a43331.jpg,0,Plastic,Plastic,Plastic,Plastic,Metal
+test/IMG_20220609_200331_jpg.rf.b61d3f0bb705679b24f0f66c37fedd08.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220609_200520_jpg.rf.9ae83a162babd1dd1e2dac76a55da9d0.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220609_200533_jpg.rf.9cad951028196ee6ae575f19b1f920e0.jpg,1,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220609_200549_jpg.rf.341dd9a6af4f18ada9f94b97f8363ac5.jpg,4,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220609_201244_jpg.rf.03a2dc83cb1797888a582bc998952816.jpg,0,Plastic,Plastic,Plastic,Plastic,Paper
+test/IMG_20220609_201631_jpg.rf.556754638511162ddec9019b6bdf1ec8.jpg,1,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220609_201913_jpg.rf.f35237f498bbb2f463eb6ce269da267d.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Paper
+test/IMG_20220609_202212_jpg.rf.c599c89e36321bf9e7cf9f1f3029d11a.jpg,2,Paper,Paper,Paper,Paper,Paper
+test/IMG_20220609_202313_jpg.rf.d6cbb57b2e5e40051cd500bf9dec9c06.jpg,1,Plastic,Paper,Plastic,Plastic,Paper
+test/IMG_20220609_202643_jpg.rf.6387a0f8add398dedfabbba4e5bf9ab0.jpg,2,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220609_202653_jpg.rf.6aa7861f50e8b9fffd66526b8a584c36.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/IMG_20220609_202936_jpg.rf.044629c2970517232b83f554141d5b92.jpg,1,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220609_203251_jpg.rf.f81fcaeeaa16194caad63ec9e0e6f5ad.jpg,1,Paper,Paper,Paper,Paper,Paper
+test/IMG_20220609_204258_jpg.rf.3521add2eb5e3d68f50f165c4dedf8b3.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220609_204608_jpg.rf.c027dce303cfb7d15f5b717ad3fd30cb.jpg,1,Paper,Paper,Cardboard,Cardboard,Paper
+test/IMG_20220609_204614_jpg.rf.547b4c0b1cc1d28af7a3ea385e5c6619.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220609_204758_jpg.rf.8769e2ee6ea2557e41aa6f47381d6734.jpg,2,Cardboard,Electronic Waste,Electronic Waste,Plastic,Cardboard
+test/IMG_20220613_092841_jpg.rf.64f147e85263b5fff26c00e1a939596d.jpg,0,Cardboard,Cardboard,Cardboard,Cardboard,Cardboard
+test/IMG_20220613_092938_jpg.rf.09259d16054a8ef5dcd000159c7d9537.jpg,0,Paper,Plastic,Plastic,Plastic,Paper
+test/IMG_20220613_092947_jpg.rf.86b4bb5bad19888815d93a5b71a27d8d.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/IMG_20220613_092949_jpg.rf.10cb4a6939aacc9009b4181bb209170a.jpg,0,Paper,Hazardous Waste,Hazardous Waste,Paper,Paper
+test/IMG_20220613_141358_jpg.rf.d2fe3d95fae5317be9072f6b1f8d551c.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220613_141451_jpg.rf.0cf31e1524180b6904c05a07cb7c1e1e.jpg,0,Paper,Paper,Plastic,Plastic,Plastic
+test/IMG_20220613_142357_jpg.rf.03533750ec8fa34bcc4db6bbbfb7cb90.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220613_142629_jpg.rf.636d32368d536d6dfcf1dd47526dafe6.jpg,0,Paper,Paper,Paper,Paper,Plastic
+test/IMG_20220613_170104_jpg.rf.8e06ffde4f417349219c12898231afb9.jpg,0,Plastic,Plastic,Plastic,Plastic,Glass
+test/IMG_20220613_171212_jpg.rf.d8cacf7006e6b32474225b2845979978.jpg,0,Plastic,Plastic,Plastic,Plastic,Paper
+test/IMG_20220613_171446_jpg.rf.8e4347fd166be71674f479118bf6eaf6.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220616_150042_jpg.rf.f33a5ae6f524badd6fac86a043240e54.jpg,0,Plastic,Plastic,Plastic,Plastic,Cardboard
+test/IMG_20220616_150139_jpg.rf.37b7325d27d0324d69a3c2a406df14a0.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220616_150200_jpg.rf.adbcc74ab84f9e62f60ae876ad1267b2.jpg,0,Cardboard,Cardboard,Cardboard,Cardboard,Plastic
+test/IMG_20220616_150223_jpg.rf.fd5a6b1b5618ca7be016a30f39586ae0.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220616_150239_jpg.rf.e96af785f6a0aaf90dc9d83455f5c322.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220616_150242_jpg.rf.f3c1f951b2de4b4adb76c267800bb8be.jpg,0,Plastic,Metal,Metal,Metal,Plastic
+test/IMG_20220616_150400_jpg.rf.11b36d4650bde6f8a64a90643f7dc7a4.jpg,1,Plastic,Organic / Biodegradable,Organic / Biodegradable,Plastic,Plastic
+test/IMG_20220616_150437_jpg.rf.f4451cd039a97468fc2f08d85bef3bc0.jpg,0,Plastic,Metal,Metal,Metal,Plastic
+test/IMG_20220616_150753_jpg.rf.73006bf50dcf21a243123c745b7a6e0d.jpg,0,Paper,Paper,Paper,Paper,Paper
+test/IMG_20220616_150918_jpg.rf.247aa8213e88e8a856dc658d8eaf95d0.jpg,0,Plastic,Cardboard,Plastic,Plastic,Plastic
+test/IMG_20220616_151505_jpg.rf.cbd4ca136e09db3f0e8bb8a7346b4b71.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220616_151722_jpg.rf.c5c1841c064f345a1a9041c185ac1d88.jpg,0,Plastic,Metal,Metal,Metal,Plastic
+test/IMG_20220616_151834_jpg.rf.2fd9977f4c20457e774f48c7c4733156.jpg,1,Glass,Plastic,Plastic,Plastic,Glass
+test/IMG_20220616_151945_jpg.rf.a353e4fddea52ca9f1e791f75a612538.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220616_152027_jpg.rf.00751ef87d072f741fbde8935ec4ba37.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220616_152237_jpg.rf.fcaeda80c18fe081c726c41917c5cff5.jpg,0,Plastic,Metal,Metal,Metal,Plastic
+test/IMG_20220616_152532_jpg.rf.b5c70ae95eb6e2b943194da50b8c6f99.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220616_152838_jpg.rf.454d1ad3cb9b455bfc059650488b4f5c.jpg,0,Glass,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220616_154235_jpg.rf.79229903c6d56666efe0d15a2a78a5bb.jpg,0,Plastic,Cardboard,Metal,Metal,Plastic
+test/IMG_20220616_154347_jpg.rf.7986881c8e7eaecdc8803568b29f484a.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220616_154357_jpg.rf.b77971a08924958134e1b4e6adb9bdc6.jpg,0,Plastic,Sanitary Waste,Sanitary Waste,Plastic,Plastic
+test/IMG_20220616_154709_jpg.rf.cbd06605d3e5ec2079c16581995ad3e9.jpg,0,Cardboard,Plastic,Sanitary Waste,Plastic,Cardboard
+test/IMG_20220617_125321_jpg.rf.1d9ba4ea4c3d0cd385b71c23a56a89ab.jpg,0,Plastic,Paper,Paper,Paper,Plastic
+test/IMG_20220618_122912_jpg.rf.f04772bf94682e96c4ccd9f96a695d07.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220618_123547_jpg.rf.686027d58031b5db8f522451e220fd03.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220618_123611_jpg.rf.5a179e59ccf9a240f28e05c47847a21c.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/IMG_20220618_123721_jpg.rf.207c8633f29d995088f7391645b96dc4.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/IMG_20220618_123733_jpg.rf.326f2872f046a13878e74f019d638eda.jpg,0,Cardboard,Plastic,Paper,Paper,Plastic
+test/PXL-2022--1001-_jpg.rf.0b8e284b73cedb56690211f5f8f50714.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/PXL-2022--1008-_jpg.rf.40ad164c5d4a8f3d329c3459790f472e.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1026-_jpg.rf.49b7ac88bfb415bbfe019c1cf227a62e.jpg,2,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1028-_jpg.rf.5447f07e9dc0b390540a9d12e919b86b.jpg,0,Paper,Electronic Waste,Electronic Waste,Cardboard,Plastic
+test/PXL-2022--1029-_jpg.rf.4bfab68245b5bdabbe82c37e31001dd6.jpg,1,Paper,Plastic,Plastic,Plastic,Paper
+test/PXL-2022--1030-_jpg.rf.107de6a261aa248fa696816f9b84fa22.jpg,0,Plastic,Plastic,Plastic,Plastic,Glass
+test/PXL-2022--1046-_jpg.rf.4ed0c1500b84b418e7a0f896e6ef1040.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1064-_jpg.rf.f7ce2a24bc5b92f99dbbb53009d35654.jpg,1,Plastic,Glass,Cardboard,Cardboard,Paper
+test/PXL-2022--1074-_jpg.rf.e46bd11271a16ef209046b8f2856620f.jpg,1,Paper,Cardboard,Cardboard,Cardboard,Cardboard
+test/PXL-2022--1083-_jpg.rf.4ddd553fa1ff2f8c17f4243d3eecb310.jpg,2,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/PXL-2022--1087-_jpg.rf.96fdf679a82031e22b49d2d3468d4c29.jpg,1,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1091-_jpg.rf.e66c512cff9a9574b1e17cf68f84eb64.jpg,0,Paper,Cardboard,Cardboard,Cardboard,Paper
+test/PXL-2022--1116-_jpg.rf.35141dfbaf78a9d4e13c837867d29ad4.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1146-_jpg.rf.d1bad97f45603c8f2182a4f9389b7ec9.jpg,2,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/PXL-2022--1150-_jpg.rf.4cb7cd48fd4df9701e346b1a4f7709aa.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/PXL-2022--1164-_jpg.rf.9554e5d0e3e5b76f6d6e840d04bde569.jpg,0,Cardboard,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1166-_jpg.rf.f3fea719291cfad145ef4671b87226be.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1173-_jpg.rf.46e4ac29f33ee1c2e3f45437d2b1fe62.jpg,0,Paper,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1199-_jpg.rf.21d5b7ff0dbc8505453776414d884aed.jpg,0,Plastic,Cardboard,Paper,Paper,Plastic
+test/PXL-2022--1210-_jpg.rf.f2d98db4b31ecb381588b725c0336bee.jpg,0,Paper,Plastic,Plastic,Plastic,Paper
+test/PXL-2022--1213-_jpg.rf.599853a3772011c7dfbcb5bd3fdb2cc2.jpg,3,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1241-_jpg.rf.32fe79cfea62aad160e8b5d0079f3af1.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1245-_jpg.rf.b12d28b5b27a7bd9dd53ee1ec3627683.jpg,2,Plastic,Paper,Paper,Paper,Plastic
+test/PXL-2022--1257-_jpg.rf.e6a812754e47767f571516c86a919517.jpg,0,Metal,Metal,Metal,Metal,Metal
+test/PXL-2022--1268-_jpg.rf.97f07cd0c239f25e00632cc438a63ecd.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1295-_jpg.rf.0eadd513fdccf8b11dcf3ca639a82041.jpg,1,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1304-_jpg.rf.58a67a576117d497494d656aeb4b2d59.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/PXL-2022--1307-_jpg.rf.6b47cb7a27ded29bbe8759fc18061101.jpg,0,Paper,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1314-_jpg.rf.d333c8a51251a2751cfd54a8f6348c9e.jpg,2,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1318-_jpg.rf.ad3f16b3fd84287c8b25859ef00c15df.jpg,0,Metal,Cardboard,Cardboard,Cardboard,Metal
+test/PXL-2022--1330-_jpg.rf.0c01c0dcb31dc91b80e431037d8a9dfa.jpg,4,Paper,Paper,Paper,Paper,Paper
+test/PXL-2022--1334-_jpg.rf.0104882daa2a25139e88c27f04e92b4c.jpg,1,Plastic,Cardboard,Cardboard,Cardboard,Metal
+test/PXL-2022--1336-_jpg.rf.f9ce51efe21826be50370ad804dd8f2d.jpg,5,Plastic,Plastic,Cardboard,Cardboard,Plastic
+test/PXL-2022--1363-_jpg.rf.01fdfed3ff9ee9c1f5e26f0f211461c2.jpg,3,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/PXL-2022--1366-_jpg.rf.b2cd3781a0cee3c1d9a6ba29406f668a.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1369-_jpg.rf.019ae696bdd77c4bc42165fb176ae79c.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1374-_jpg.rf.31de7c728ae8b613c6b445e44c1185ab.jpg,1,Paper,Paper,Plastic,Plastic,Paper
+test/PXL-2022--1393-_jpg.rf.94479c37c32bac585dfdd09b514e3299.jpg,5,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1396-_jpg.rf.6ce7ce916394ee9f9fd0369ca68288f4.jpg,4,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1402-_jpg.rf.a9b0eecb92e3917e50416e22e4586413.jpg,1,Plastic,Organic / Biodegradable,Organic / Biodegradable,Plastic,Plastic
+test/PXL-2022--1406-_jpg.rf.91c829cc6dd450caa617ba85959c7cd9.jpg,0,Paper,Organic / Biodegradable,Sanitary Waste,Cardboard,Plastic
+test/PXL-2022--1410-_jpg.rf.7ccb1e7527c31c6a0d3a0481c62ccf2e.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1423-_jpg.rf.d03a6bc6c99ca31798b94410acfdf17a.jpg,4,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/PXL-2022--1432-_jpg.rf.de3c6b2e65ee08becfe6cfcc23658127.jpg,0,Plastic,Paper,Plastic,Plastic,Paper
+test/PXL-2022--1439-_jpg.rf.6d4fbaade9acf64cbfc4d45106275d09.jpg,1,Paper,Sanitary Waste,Sanitary Waste,Plastic,Paper
+test/PXL-2022--1442-_jpg.rf.c5cdb4310de36cbb09edbd85ced75c33.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1454-_jpg.rf.8728f70c5928e4b94b2de1e1be80a807.jpg,0,Plastic,Paper,Metal,Metal,Plastic
+test/PXL-2022--1457-_jpg.rf.da0f91939729244e8a5368cd81b73589.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Cardboard
+test/PXL-2022--1460-_jpg.rf.e5b634ac3acc8878f7933b1bf7b6f1e5.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/PXL-2022--1464-_jpg.rf.2ddd37b0584c090299ffb10c28774de8.jpg,0,Plastic,Sanitary Waste,Sanitary Waste,Plastic,Plastic
+test/PXL-2022--1470-_jpg.rf.f5a94e6654e3b165f2072a125e7ff501.jpg,1,Paper,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1480-_jpg.rf.0b8ca41c24d4eef22c833b0fdfa3e24e.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1510-_jpg.rf.0026ac36afbf9b9608f90efb1e62125c.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1516-_jpg.rf.47a5b1014e3efc27e5abcd4f3ea282ae.jpg,0,Paper,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1534-_jpg.rf.38fcc3a63a47abcb39d994ff2871ed12.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1540-_jpg.rf.1726c0c97c5db031ed7c25db27bd7006.jpg,0,Plastic,Plastic,Metal,Metal,Plastic
+test/PXL-2022--1549-_jpg.rf.a96dfae2d554c3205df0a122ab77e14f.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1592-_jpg.rf.d4bdc91061a430b569bf0508e8849e07.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/PXL-2022--1602-_jpg.rf.f56583061911c2e28d9c8274aac12148.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1611-_jpg.rf.ff66d9050706726596b4adf240d8ec85.jpg,0,Plastic,Sanitary Waste,Plastic,Plastic,Plastic
+test/PXL-2022--1620-_jpg.rf.6e8e977fb19dc94cb71f6127a07ba957.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1621-_jpg.rf.b352ff1496777f923f64dea79d2dd90b.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1626-_jpg.rf.9bac74385209b23af55a3f66c0306b1b.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1632-_jpg.rf.21488fa2397ae76a4f2efe4ec82bda98.jpg,1,Plastic,Metal,Plastic,Plastic,Paper
+test/PXL-2022--1639-_jpg.rf.8fb165b02168072b071ccfd9093e0a1e.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1646-_jpg.rf.c937fcb3f908f08aa5bb43a4eb03bcaf.jpg,1,Plastic,Paper,Paper,Paper,Plastic
+test/PXL-2022--1654-_jpg.rf.02882faac2ccc5a8954a930d537594eb.jpg,3,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1681-_jpg.rf.99384b516e1b37edf4300ae50b806515.jpg,1,Plastic,Metal,Metal,Metal,Plastic
+test/PXL-2022--170-_jpg.rf.f001b38fe480aa674c912cdd098bc8ff.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1706-_jpg.rf.928d915073083beb358d14f727b9440c.jpg,0,Metal,Electronic Waste,Organic / Biodegradable,Cardboard,Metal
+test/PXL-2022--1712-_jpg.rf.b390f0693da5f2a257308ebe7ec9285e.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1716-_jpg.rf.5e8d8e682c2250bdd2f00b5f398d8af8.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1751-_jpg.rf.b7f0674695145362fea8eb114257d6ba.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1779-_jpg.rf.577fccb224f4e3c0559186a388904be0.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/PXL-2022--180-_jpg.rf.8c4cf80ecdc280b51de51cb1ffc9db91.jpg,0,Plastic,Cardboard,Paper,Paper,Plastic
+test/PXL-2022--1800-_jpg.rf.b7043adae6180c4ecced4c86226920dc.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1813-_jpg.rf.06f2e9fc775aa0bb43502b08f01dcf08.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1814-_jpg.rf.21b28f56c8ba1c9e7e70b222c4f03bcb.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1815-_jpg.rf.73ffc97de77552525c5b9bcb1547964c.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1829-_jpg.rf.558aff13678195cfabc1258c850af5f3.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1838-_jpg.rf.07f92b04a8cf67852625f6b4ef6a7b27.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Paper
+test/PXL-2022--1851-_jpg.rf.d41797bee50924d8d6e7cd26f45e61b4.jpg,1,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1866-_jpg.rf.145e9f5197c901e737acbe336f578043.jpg,1,Paper,Cardboard,Cardboard,Cardboard,Plastic
+test/PXL-2022--1867-_jpg.rf.f83d3f3c941efe9d22b63a72c15a4384.jpg,1,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1878-_jpg.rf.386dad6990a01746a0a6c62b297d4f3d.jpg,0,Plastic,Plastic,Sanitary Waste,Plastic,Plastic
+test/PXL-2022--188-_jpg.rf.d05ee31eae22cf0c196b858873f38d9b.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1919-_jpg.rf.d5c985f40db7de1c96a7d3e042dc2d27.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1921-_jpg.rf.00b31ef6fc5a4008bd116e48901c99d6.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1943-_jpg.rf.c99e729b7472210a15efd8bd147828b1.jpg,0,Paper,Paper,Paper,Paper,Paper
+test/PXL-2022--1953-_jpg.rf.86a1ff4fe39d19419640cb5f4582bee1.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1958-_jpg.rf.913c6ab5065973de8bc07a1fbecc11ed.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1973-_jpg.rf.bc1ea5fa7ab5d4f62ba170b5864fb53b.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--1979-_jpg.rf.7e1c0c5baa575d11cb0b9f8ada278d6b.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/PXL-2022--1989-_jpg.rf.ed7b2e4b91d49136239e9c284c4aef0e.jpg,0,Plastic,Plastic,Plastic,Plastic,Paper
+test/PXL-2022--20-_jpg.rf.92f9ab6a8e1294e80b4bc533c2f6f1ab.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--242-_jpg.rf.325e06f31885db89f92d1b9f53281b1e.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--263-_jpg.rf.94f10aeb784416661e4ff1c1227f7c12.jpg,0,Plastic,Paper,Paper,Paper,Plastic
+test/PXL-2022--266-_jpg.rf.cdffbfce9819c3deace1de7ec72b2ba0.jpg,0,Plastic,Paper,Paper,Paper,Plastic
+test/PXL-2022--295-_jpg.rf.df9c7cbd59192525eabf527653d0b1f2.jpg,0,Plastic,Metal,Metal,Metal,Plastic
+test/PXL-2022--316-_jpg.rf.6816c7c5737ee9409568a07ee17abe2f.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--325-_jpg.rf.2301f848233fcf71bc41559c47961732.jpg,0,Plastic,Plastic,Plastic,Plastic,Glass
+test/PXL-2022--335-_jpg.rf.c273522f1bbddd57b12112e89796f82b.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/PXL-2022--355-_jpg.rf.3a10b6d36cd57657027bb11894e1a396.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--397-_jpg.rf.e25f8e9dafc7bf67b58e5c8ff423ccba.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--424-_jpg.rf.c9f6551faf0776bda04823d0cdd0958e.jpg,0,Plastic,Organic / Biodegradable,Organic / Biodegradable,Metal,Plastic
+test/PXL-2022--430-_jpg.rf.a9844ee2734b0b38405cb3fb646624db.jpg,0,Plastic,Paper,Paper,Paper,Plastic
+test/PXL-2022--433-_jpg.rf.dcebe1408bb71e3d2f750aff95536c18.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--434-_jpg.rf.6cc57d20bf96b580909adb8dbeed7ff4.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--435-_jpg.rf.cfd930b6889766703a37de864e9f6e09.jpg,0,Plastic,Plastic,Plastic,Plastic,Paper
+test/PXL-2022--465-_jpg.rf.03da862e760a9f49e8ac66cefe984a17.jpg,0,Paper,Paper,Paper,Paper,Paper
+test/PXL-2022--474-_jpg.rf.0b1b7c8dee0879a32410b2e339d08f4c.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--50-_jpg.rf.f60e1d023167996e83f628ab5f9d7c19.jpg,0,Cardboard,Cardboard,Cardboard,Cardboard,Paper
+test/PXL-2022--501-_jpg.rf.d50af69c047a443d02f2729d3977e8ee.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--520-_jpg.rf.a33f35c9b767cb23ae9cbfc068a86e7a.jpg,0,Cardboard,Cardboard,Cardboard,Cardboard,Paper
+test/PXL-2022--527-_jpg.rf.2b8c9c74b91f05f1ef5178bb1ebcbae8.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--533-_jpg.rf.82f22640830eaf47120465a8b9940b40.jpg,0,Paper,Paper,Paper,Paper,Paper
+test/PXL-2022--536-_jpg.rf.98059a8316bea628e991b96522ed5fdd.jpg,0,Plastic,Paper,Paper,Paper,Plastic
+test/PXL-2022--540-_jpg.rf.5bb40d4014a9058f9f3a14368526f866.jpg,0,Paper,Paper,Paper,Paper,Plastic
+test/PXL-2022--550-_jpg.rf.3187ef990b1068ef628bb5bcfb914c99.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--569-_jpg.rf.438b0d2eb54715b299602f91b4a18eab.jpg,0,Plastic,Paper,Plastic,Plastic,Plastic
+test/PXL-2022--57-_jpg.rf.15bfc0d7191a9eee978dd0c852d9bda8.jpg,0,Plastic,Cardboard,Plastic,Plastic,Plastic
+test/PXL-2022--576-_jpg.rf.6c6111c2f2da896a9917a8c39ec2064b.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--590-_jpg.rf.ebe145f7eb0393ad09d5330e8d51c6df.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--599-_jpg.rf.90873be15f7d5f47f5386b7c59297f7c.jpg,0,Plastic,Metal,Metal,Metal,Plastic
+test/PXL-2022--604-_jpg.rf.371288448db3a980ccb2f1856d0fa7c5.jpg,1,Plastic,Cardboard,Plastic,Plastic,Plastic
+test/PXL-2022--620-_jpg.rf.0bda2a4fd3b7340f1008cdfa0c316b17.jpg,0,Plastic,Paper,Plastic,Plastic,Plastic
+test/PXL-2022--63-_jpg.rf.806063fb19cc190955475eabda4f7931.jpg,1,Metal,Cardboard,Cardboard,Cardboard,Metal
+test/PXL-2022--635-_jpg.rf.dd6cb811c6bd69fa268501269dd9d85b.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--64-_jpg.rf.6f98d04339e38fbd432efae3e24df6d9.jpg,9,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--648-_jpg.rf.d051d0fb70f8ddc251b21b2691bdf4f2.jpg,1,Plastic,Paper,Plastic,Plastic,Plastic
+test/PXL-2022--657-_jpg.rf.b4935af25f94832946baee325a956b6a.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--661-_jpg.rf.4a965235f8ba76ba2fed2ad8beacdfb9.jpg,1,Plastic,Organic / Biodegradable,Plastic,Plastic,Plastic
+test/PXL-2022--668-_jpg.rf.093722d2239d0e466526563defdce512.jpg,0,Plastic,Metal,Organic / Biodegradable,Metal,Plastic
+test/PXL-2022--677-_jpg.rf.5ffe226115a58e6703e27147b9ccbf98.jpg,1,Plastic,Paper,Plastic,Plastic,Plastic
+test/PXL-2022--680-_jpg.rf.565ce49c19e88585406c70b1d009e349.jpg,1,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--715-_jpg.rf.43165cc994388be0a9acf61c1bdf7507.jpg,1,Plastic,Plastic,Cardboard,Cardboard,Plastic
+test/PXL-2022--717-_jpg.rf.e1c0f02d2e489604e7dbd50ef7810ed7.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--718-_jpg.rf.a89315d88aa8436b8d46c4f291eecbcd.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--735-_jpg.rf.9208bbed607fa5cecba32bd4bb61d0f0.jpg,0,Plastic,Paper,Cardboard,Cardboard,Plastic
+test/PXL-2022--74-_jpg.rf.c871b51d6e521fdb5dbd1ea5da1441cd.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--747-_jpg.rf.d6174ca2e9e8b4ace26f3cbab9ada0d2.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--748-_jpg.rf.ddb228d9d19bdaaf9432e29c22b9232f.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/PXL-2022--758-_jpg.rf.b7a3617dace0ae2995e0354b193534e1.jpg,0,Plastic,Paper,Plastic,Plastic,Plastic
+test/PXL-2022--786-_jpg.rf.b8d0ff1958bbb4490faef3fc8b25d9cf.jpg,0,Plastic,Organic / Biodegradable,Organic / Biodegradable,Metal,Plastic
+test/PXL-2022--812-_jpg.rf.bd1c4189835b970a54c96c3a63d91c64.jpg,0,Plastic,Cardboard,Paper,Paper,Plastic
+test/PXL-2022--816-_jpg.rf.03ba31c384a46fedf619b1ea91f702a3.jpg,1,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--832-_jpg.rf.cb817aeb23cb57daa2bb455c483bf4a5.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--844-_jpg.rf.745d971c4feb3956488852a92262cc1c.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--848-_jpg.rf.ebfe3cf874ac1221a41fcd76630600cf.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--853-_jpg.rf.0bf51195bc309aa301f54e9018a4bc11.jpg,0,Plastic,Paper,Paper,Paper,Plastic
+test/PXL-2022--858-_jpg.rf.2ea6e89d45e3348f0889b34e15f98af3.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/PXL-2022--876-_jpg.rf.9b6e1ada6a3d671a2338d4175ef7b7ad.jpg,0,Plastic,Organic / Biodegradable,Plastic,Plastic,Paper
+test/PXL-2022--89-_jpg.rf.5e6db4c9ab40d79bffdb3eec3c8d6ed7.jpg,0,Plastic,Glass,Sanitary Waste,Glass,Plastic
+test/PXL-2022--896-_jpg.rf.7f1344ab51c92fccca066169ff1a6e9c.jpg,0,Plastic,Paper,Paper,Paper,Cardboard
+test/PXL-2022--911-_jpg.rf.578389b84dd52d245918cb45c25ee31b.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/PXL-2022--92-_jpg.rf.8bae41e2130a5fa0a2690231fb314ec3.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--927-_jpg.rf.a0333741993b54766de8c2dd5f8036ee.jpg,1,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--965-_jpg.rf.d1620ea580f8a33f0eda41db45c41d6b.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--966-_jpg.rf.f1327933730dbbd4524bc1ac21e30bee.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--970-_jpg.rf.774d8270315e8829f28a2da2363d61a2.jpg,0,Plastic,Paper,Paper,Paper,Plastic
+test/PXL-2022--984-_jpg.rf.2b4efc9016b5f08fa6b6f7b369de8347.jpg,3,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL-2022--989-_jpg.rf.449da8051e7792b493ec28e9687a9bbc.jpg,1,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL_20220609_183909784_jpg.rf.47237bfb6bc22de4fc94421c81ef0eae.jpg,1,Plastic,Plastic,Organic / Biodegradable,Plastic,Plastic
+test/PXL_20220609_184525269_jpg.rf.54f9bae43100db4c60f658c6a86b2dea.jpg,1,Plastic,Metal,Cardboard,Cardboard,Plastic
+test/PXL_20220610_085957730_jpg.rf.3d7a0219eb0112fba4c3195c8a6d3dc1.jpg,0,Plastic,Paper,Cardboard,Cardboard,Paper
+test/PXL_20220610_090024216_jpg.rf.5e46dba7a08eb835cb045a4db9b9a4fd.jpg,0,Paper,Cardboard,Cardboard,Cardboard,Plastic
+test/PXL_20220610_094350253_jpg.rf.8748691372c733eabee69c228c25727c.jpg,1,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/PXL_20220610_100734496_jpg.rf.7f9ccf2abaae5249662cff070e904f7f.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Plastic
+test/PXL_20220610_100804268_jpg.rf.9f85e34feaf606a5757f9aa066e6efb8.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Paper
+test/PXL_20220610_102942774_jpg.rf.1ceed4c1679bfbcbae9ba64c1c2216d5.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/PXL_20220610_112457682_jpg.rf.47926598695ccbd30245a29472359523.jpg,0,Plastic,Metal,Metal,Metal,Plastic
+test/PXL_20220610_112527534_jpg.rf.875a100ad56517266004b2438fe4883c.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/WhatsApp-Image-2022-05-28-at-5-45-32-PM_jpeg_jpg.rf.f812265fb74a498ce8e02c9cca1135ca.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/WhatsApp-Image-2022-05-28-at-6-20-30-PM--1-_jpeg_jpg.rf.76ed0515c3f775edc9e58e0ed9267068.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/WhatsApp-Image-2022-05-28-at-6-20-31-PM--1-_jpeg_jpg.rf.e6d33d9068668f17b276704178ff189e.jpg,1,Paper,Cardboard,Paper,Paper,Paper
+test/WhatsApp-Image-2022-05-28-at-6-23-17-PM_jpeg_jpg.rf.2f03f6b4f9498182a1f57fb560681369.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/WhatsApp-Image-2022-05-28-at-6-34-18-PM--1-_jpeg_jpg.rf.c065b236844bdfe4e20f8fc14702489c.jpg,15,Plastic,Plastic,Plastic,Plastic,Plastic
+test/WhatsApp-Image-2022-05-28-at-6-38-12-PM--2-_jpeg_jpg.rf.8c672c17eda036c2d42b94f84fce0ba1.jpg,4,Plastic,Plastic,Plastic,Plastic,Plastic
+test/WhatsApp-Image-2022-05-28-at-6-38-13-PM--1-_jpeg_jpg.rf.4cee3379ad10b9778c1a96009226e433.jpg,1,Plastic,Plastic,Plastic,Plastic,Plastic
+test/WhatsApp-Image-2022-05-28-at-6-39-08-PM--1-_jpeg_jpg.rf.e3f87b9e19253f73588c7dd0ecf0e6f8.jpg,3,Plastic,Plastic,Plastic,Plastic,Plastic
+test/WhatsApp-Image-2022-05-28-at-6-39-10-PM_jpeg_jpg.rf.b97e2b82f69a75572094f9f67b22cc35.jpg,3,Plastic,Plastic,Plastic,Plastic,Plastic
+test/WhatsApp-Image-2022-05-28-at-6-39-12-PM--2-_jpeg_jpg.rf.db75b830555ba75ad8ea79b00fb8aaea.jpg,2,Plastic,Sanitary Waste,Sanitary Waste,Plastic,Plastic
+test/WhatsApp-Image-2022-05-28-at-7-17-18-PM_jpeg_jpg.rf.547cd8e4e77b3fb678d79d528cdd5d81.jpg,0,Plastic,Paper,Paper,Paper,Plastic
+test/WhatsApp-Image-2022-05-28-at-7-18-35-PM--1-_jpeg_jpg.rf.0d0b6abaec0f05f653e760393a310e07.jpg,1,Plastic,Plastic,Plastic,Plastic,Plastic
+test/WhatsApp-Image-2022-05-28-at-7-18-35-PM_jpeg_jpg.rf.33fccfe5a73ff196b1c0b77a172c51d5.jpg,3,Plastic,Paper,Paper,Paper,Plastic
+test/WhatsApp-Image-2022-05-28-at-7-18-43-PM_jpeg_jpg.rf.9ff181a8f0b8757d7d32455da4b2c21a.jpg,0,Plastic,Cardboard,Cardboard,Cardboard,Cardboard
+test/WhatsApp-Image-2022-06-04-at-12-27-29-AM--2-_jpeg_jpg.rf.1210665416667d2880877323360c83dd.jpg,0,Plastic,Organic / Biodegradable,Plastic,Plastic,Plastic
+test/WhatsApp-Image-2022-07-01-at-6-20-29-PM_jpeg_jpg.rf.d49649fc145065ab1d2fba8189ca9717.jpg,1,Paper,Plastic,Plastic,Plastic,Paper
+test/WhatsApp-Image-2022-07-01-at-6-21-07-PM--1-_jpeg_jpg.rf.8fe1f1ce028378db8300ce092487d7ae.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/WhatsApp-Image-2022-07-01-at-6-50-39-PM_jpeg_jpg.rf.abb0a3b4ed9a15f399478960d8c2f72c.jpg,0,Plastic,Plastic,Plastic,Plastic,Plastic
+test/WhatsApp-Image-2022-07-01-at-6-50-48-PM_jpeg_jpg.rf.8cd9585d16f848b6b7f86b8e87effef1.jpg,0,Plastic,Plastic,Plastic,Plastic,Paper
+test/WhatsApp-Image-2022-07-01-at-6-50-57-PM--1-_jpeg_jpg.rf.02b754612cecc6ad002c7352f3a3f9b4.jpg,0,Plastic,Sanitary Waste,Sanitary Waste,Cardboard,Plastic

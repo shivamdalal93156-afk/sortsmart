@@ -46,11 +46,11 @@ def route_check(rank):
 
 
 @extra.post("/check-item", dependencies=[Depends(limit)])
-def check_item(file: UploadFile):
+def check_item(file: UploadFile, dry: bool = False):
     img, _ = read_item(file)
-    rank = predict(img, full=True)
+    rank = predict(img, full=True, dry=dry)
     check(bool(rank), "Model unavailable", 503)
-    return dict(item=rank[0], route=route_check(rank))
+    return dict(item=rank[0], route=None if dry else route_check(rank), dry=dry)
 
 
 @extra.post("/photos", dependencies=[Depends(limit)])

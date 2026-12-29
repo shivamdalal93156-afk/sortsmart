@@ -1,10 +1,10 @@
 {
   "triage": {
     "total": 2109,
-    "flagged": 960,
-    "raw_errors": 120,
-    "flagged_errors": 105,
-    "unflagged_errors": 15
+    "flagged": 986,
+    "raw_errors": 93,
+    "flagged_errors": 83,
+    "unflagged_errors": 10
   },
   "classes": [
     "Cardboard",
@@ -20,39 +20,39 @@
   ],
   "report": {
     "Cardboard": {
-      "precision": 0.9178743961352657,
-      "recall": 0.9595959595959596,
-      "f1-score": 0.9382716049382716,
+      "precision": 0.9603960396039604,
+      "recall": 0.9797979797979798,
+      "f1-score": 0.97,
       "support": 198.0
     },
     "Electronic Waste": {
-      "precision": 0.979539641943734,
-      "recall": 0.9948051948051948,
-      "f1-score": 0.9871134020618557,
+      "precision": 0.987146529562982,
+      "recall": 0.9974025974025974,
+      "f1-score": 0.9922480620155039,
       "support": 385.0
     },
     "Glass": {
-      "precision": 0.935656836461126,
-      "recall": 0.9640883977900553,
-      "f1-score": 0.9496598639455782,
+      "precision": 0.9312169312169312,
+      "recall": 0.9723756906077348,
+      "f1-score": 0.9513513513513514,
       "support": 362.0
     },
     "Hazardous Waste": {
-      "precision": 0.9664804469273743,
-      "recall": 0.9719101123595506,
-      "f1-score": 0.969187675070028,
+      "precision": 0.9776536312849162,
+      "recall": 0.9831460674157303,
+      "f1-score": 0.9803921568627451,
       "support": 178.0
     },
     "Metal": {
-      "precision": 0.9523809523809523,
-      "recall": 0.8839779005524862,
-      "f1-score": 0.9169054441260746,
+      "precision": 0.9766081871345029,
+      "recall": 0.9226519337016574,
+      "f1-score": 0.9488636363636364,
       "support": 181.0
     },
     "Mixed / Residual Waste": {
-      "precision": 0.841726618705036,
-      "recall": 0.9435483870967742,
-      "f1-score": 0.8897338403041825,
+      "precision": 0.8695652173913043,
+      "recall": 0.967741935483871,
+      "f1-score": 0.916030534351145,
       "support": 124.0
     },
     "Organic / Biodegradable": {
@@ -62,15 +62,15 @@
       "support": 141.0
     },
     "Paper": {
-      "precision": 0.9724770642201835,
-      "recall": 0.8833333333333333,
-      "f1-score": 0.925764192139738,
+      "precision": 0.9778761061946902,
+      "recall": 0.9208333333333333,
+      "f1-score": 0.9484978540772532,
       "support": 240.0
     },
     "Plastic": {
-      "precision": 0.908675799086758,
-      "recall": 0.9170506912442397,
-      "f1-score": 0.9128440366972477,
+      "precision": 0.933649289099526,
+      "recall": 0.9078341013824884,
+      "f1-score": 0.9205607476635514,
       "support": 217.0
     },
     "Sanitary Waste": {
@@ -79,37 +79,37 @@
       "f1-score": 0.864516129032258,
       "support": 83.0
     },
-    "accuracy": 0.9431009957325747,
+    "accuracy": 0.9559032716927454,
     "macro avg": {
-      "precision": 0.9377395283443957,
-      "recall": 0.9311354495277124,
-      "f1-score": 0.9332869427751854,
+      "precision": 0.951669545907234,
+      "recall": 0.944482815762492,
+      "f1-score": 0.9471333711154065,
       "support": 2109.0
     },
     "weighted avg": {
-      "precision": 0.9441571545837948,
-      "recall": 0.9431009957325747,
-      "f1-score": 0.9428364739753321,
+      "precision": 0.9566188195395072,
+      "recall": 0.9559032716927454,
+      "f1-score": 0.9556584799051016,
       "support": 2109.0
     }
   },
   "confusion": [
     [
-      190,
+      194,
+      0,
+      0,
       0,
       0,
       1,
-      2,
-      1,
       0,
       2,
-      2,
+      1,
       0
     ],
     [
       0,
-      383,
-      1,
+      384,
+      0,
       1,
       0,
       0,
@@ -121,20 +121,20 @@
     [
       0,
       0,
-      349,
+      352,
+      0,
+      3,
+      1,
+      1,
       0,
       4,
-      1,
-      1,
-      0,
-      6,
       1
     ],
     [
       0,
-      3,
+      1,
       0,
-      173,
+      175,
       1,
       1,
       0,
@@ -143,24 +143,24 @@
       0
     ],
     [
-      1,
-      3,
-      3,
+      0,
       2,
-      160,
       4,
-      0,
       2,
-      6,
+      167,
+      1,
+      0,
+      1,
+      4,
       0
     ],
     [
       0,
       0,
-      3,
       2,
       0,
-      117,
+      0,
+      120,
       0,
       0,
       2,
@@ -179,53 +179,53 @@
       0
     ],
     [
-      14,
+      6,
       0,
-      4,
-      0,
+      2,
+      1,
       0,
       5,
       3,
-      212,
+      221,
       0,
       2
     ],
     [
       1,
       0,
-      10,
+      14,
       0,
-      1,
+      0,
       3,
       0,
-      1,
-      199,
+      0,
+      197,
       2
     ],
     [
       1,
       2,
-      1,
+      2,
       0,
       0,
-      7,
+      6,
       0,
-      1,
-      4,
+      2,
+      3,
       67
     ]
   ],
   "confidence_histogram_10_bins": [
     0,
     0,
-    6,
-    14,
-    30,
-    47,
-    60,
-    88,
-    95,
-    1769
+    2,
+    11,
+    39,
+    72,
+    64,
+    93,
+    127,
+    1701
   ],
   "partitions": {
     "train": 10538,
@@ -233,13 +233,13 @@
     "test": 2109
   },
   "groups": 10646,
-  "validation_macro_f1": 0.9298127381070944,
+  "validation_macro_f1": 0.9427555800714081,
   "epoch": 18,
   "temperature": 2.0,
   "by_source": {
     "electronic": {
       "n": 419,
-      "accuracy": 0.9904534606205251
+      "accuracy": 0.9952267303102625
     },
     "eswid": {
       "n": 83,
@@ -247,58 +247,138 @@
     },
     "household": {
       "n": 1279,
-      "accuracy": 0.9523064894448788
+      "accuracy": 0.962470680218921
     },
     "taco": {
       "n": 42,
-      "accuracy": 0.6904761904761905
+      "accuracy": 0.7380952380952381
     },
     "trashnet": {
       "n": 286,
-      "accuracy": 0.9090909090909091
+      "accuracy": 0.9440559440559441
     }
   },
-  "high_score_count": 1864,
-  "high_score_accuracy": 0.9865879828326181,
-  "route_errors": 61,
+  "high_score_count": 1828,
+  "high_score_accuracy": 0.9912472647702407,
+  "route_errors": 51,
   "budgets": [
     {
       "percent": 5,
       "n": 105,
-      "confidence": 26,
-      "route": 41
+      "confidence": 24,
+      "route": 33
     },
     {
       "percent": 10,
       "n": 210,
-      "confidence": 42,
-      "route": 49
+      "confidence": 34,
+      "route": 42
     },
     {
       "percent": 20,
       "n": 421,
-      "confidence": 54,
-      "route": 57
+      "confidence": 45,
+      "route": 49
     },
     {
       "percent": 30,
       "n": 632,
-      "confidence": 59,
-      "route": 60
+      "confidence": 48,
+      "route": 50
     },
     {
       "percent": 40,
       "n": 843,
-      "confidence": 61,
-      "route": 61
+      "confidence": 50,
+      "route": 51
     },
     {
       "percent": 50,
       "n": 1054,
-      "confidence": 61,
-      "route": 61
+      "confidence": 51,
+      "route": 51
     }
   ],
   "previous": 0.8980559506875296,
-  "architecture": "Dual MobileNetV3"
+  "architecture": "Dual MobileNetV3 with 48-neighbor voting",
+  "comparison_accuracy": 0.9431009957325747,
+  "india": {
+    "classes": [
+      "Cardboard",
+      "Glass",
+      "Metal",
+      "Paper",
+      "Plastic"
+    ],
+    "train": 3899,
+    "validation": {
+      "n": 850,
+      "correct": 678,
+      "accuracy": 0.7976470588235294,
+      "macro_f1": 0.6319075148067428
+    },
+    "C": 100,
+    "weight": "balanced",
+    "previous": {
+      "n": 433,
+      "correct": 253,
+      "accuracy": 0.5842956120092379,
+      "macro_f1": 0.33178728572493954
+    },
+    "general": {
+      "n": 433,
+      "correct": 253,
+      "accuracy": 0.5842956120092379,
+      "macro_f1": 0.35614814814814816
+    },
+    "restricted": {
+      "n": 433,
+      "correct": 272,
+      "accuracy": 0.628175519630485,
+      "macro_f1": 0.3645400608869953
+    },
+    "specialist": {
+      "n": 433,
+      "correct": 353,
+      "accuracy": 0.815242494226328,
+      "macro_f1": 0.6267224367224367
+    },
+    "matrix": [
+      [
+        17,
+        0,
+        0,
+        7,
+        8
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        30,
+        19
+      ],
+      [
+        6,
+        8,
+        2,
+        21,
+        299
+      ]
+    ]
+  }
 }

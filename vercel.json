@@ -5,7 +5,7 @@
   "outputDirectory": "frontend/dist",
   "functions": {
     "api/index.py": {
-      "includeFiles": "backend/{app/**,semantic/**,waste.onnx,evaluation.json}",
+      "includeFiles": "backend/{app/**,semantic/**,waste.onnx,dry-model.npz,evaluation.json}",
       "excludeFiles": "{frontend/**,research/**,backend/training/**,backend/waste.pt,backend/test*.py}",
       "maxDuration": 60
     }
