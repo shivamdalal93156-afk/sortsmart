@@ -44,6 +44,8 @@ const nav: any = {
   Rules: Settings,
   Imports: FileInput,
   Assistant: MessagesSquare,
+  "Pickup map": Map,
+  Alerts: MessagesSquare,
 };
 const pages: any = {
   admin: [
@@ -52,6 +54,8 @@ const pages: any = {
     "Evidence",
     "Impact",
     "Wards",
+    "Pickup map",
+    "Alerts",
     "Collections",
     "Verification",
     "Reports",
@@ -60,7 +64,7 @@ const pages: any = {
     "Imports",
     "Assistant",
   ],
-  worker: ["Overview", "Collections", "Reports"],
+  worker: ["Overview", "Pickup map", "Collections", "Alerts", "Reports"],
   household: [
     "Overview",
     "Check",
@@ -88,7 +92,8 @@ const profile = (cfg: any) => [
   ["ward", "Ward", cfg.wards],
 ];
 export function App() {
-  const path = useLocation().pathname.slice(1) || "Overview";
+  const path =
+    useLocation().pathname.slice(1).replaceAll("%20", " ") || "Overview";
   useEffect(() => {
     window.scrollTo(0, 0);
     document.title =

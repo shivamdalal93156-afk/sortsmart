@@ -1,4 +1,24 @@
 import React, { useState } from "react";
+const Dispatch = React.lazy(() => import("./Dispatch"));
+function PinControl({ pickup, reload }: any) {
+  const [show, toggle] = useState(false);
+  return (
+    <>
+      <button className="light" onClick={() => toggle(!show)}>
+        {show
+          ? "Close location"
+          : pickup.pin
+            ? "Edit pickup pin"
+            : "Share pickup location"}
+      </button>
+      {show && (
+        <React.Suspense fallback={<p>Loading map…</p>}>
+          <Dispatch page="pin" data={pickup} reload={reload} />
+        </React.Suspense>
+      )}
+    </>
+  );
+}
 import { Link } from "react-router-dom";
 import { ModelReport } from "./Evidence";
 import { api, useData, Form, Rows, Action, kg, rate, dateText } from "./core";
@@ -164,6 +184,7 @@ export default function Tasks({ me, page, cfg, v, reload, profile }: any) {
     worker = me.role === "worker";
   const paths = {
     Overview: "collection/requests",
+    "Pickup map": "collection/requests",
     Collections: "collection/requests",
     Ledger: "waste/records?page=" + num,
     Verification: "waste/records?page=" + num,
@@ -178,7 +199,9 @@ export default function Tasks({ me, page, cfg, v, reload, profile }: any) {
   );
   const data = paths[page] ? remote : cfg;
   const staff = useData(
-    admin && ["Reports", "Collections"].includes(page) ? "/users" : null,
+    admin && ["Reports", "Collections", "Pickup map"].includes(page)
+      ? "/users"
+      : null,
     v,
   ).data;
   const history = useData(
@@ -234,6 +257,8 @@ export default function Tasks({ me, page, cfg, v, reload, profile }: any) {
   );
   const query = new URLSearchParams(location.hash.split("?")[1]);
   if (page === "Scanner") return <Scanner cfg={cfg} />;
+  if (page === "Pickup map" || page === "Alerts")
+    return <Dispatch {...{ page, data, cat, me, staff, reload, v }} />;
   if (page === "Profile")
     return (
       <section>
@@ -390,6 +415,10 @@ export default function Tasks({ me, page, cfg, v, reload, profile }: any) {
               {ward.name} · {ward.zone}
             </h3>
             <p>{ward.schedule || "No schedule published"}</p>
+            <p>
+              After requesting a pickup, open its location below to share an
+              optional map pin.
+            </p>
             <Link className="btn" to="/Ledger">
               Request from ledger
             </Link>{" "}
@@ -397,6 +426,14 @@ export default function Tasks({ me, page, cfg, v, reload, profile }: any) {
           </section>
         )}
         <section>
+          {!home && (
+            <div className="actions">
+              <Link className="btn light" to="/Pickup map">
+                Pickup map
+              </Link>
+              <Link to="/Alerts">Alerts</Link>
+            </div>
+          )}
           <h3>
             {data.filter((r) => pending.includes(r.status)).length} open pickups
           </h3>
@@ -430,6 +467,9 @@ export default function Tasks({ me, page, cfg, v, reload, profile }: any) {
                       </p>
                     )}
                     {trace(x.waste)}
+                    {home && x.location && (
+                      <PinControl pickup={x} reload={reload} />
+                    )}
                   </div>
                   {admin &&
                     ["Pending", "Assigned"].includes(x.status) &&

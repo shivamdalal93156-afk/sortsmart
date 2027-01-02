@@ -1,0 +1,122 @@
+{
+  "id": "SortSmartText01a",
+  "name": "SortSmart staff sms",
+  "active": false,
+  "nodes": [
+    {
+      "id": "4ca87260-0200-4558-89a0-afe2e503a020",
+      "name": "Every 15 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "4ca87260-0200-4558-89a0-afe2e503a021",
+      "name": "Claim",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "https://sortsmart-chalakudy.vercel.app/api/automation/sms/claim",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "4ca87260-0200-4558-89a0-afe2e503a022",
+      "name": "Submit SMS",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "https://replace-me.invalid/message",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { textMessage: { text: $json.message }, phoneNumbers: [$json.to] } }}"
+      },
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "id": "4ca87260-0200-4558-89a0-afe2e503a023",
+      "name": "Confirm submission",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "=https://sortsmart-chalakudy.vercel.app/api/automation/sms/{{ $('Claim').item.json.id }}/ack",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "position": [
+        720,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Every 15 minutes": {
+      "main": [
+        [
+          {
+            "node": "Claim",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim": {
+      "main": [
+        [
+          {
+            "node": "Submit SMS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Submit SMS": {
+      "main": [
+        [
+          {
+            "node": "Confirm submission",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  }
+}
