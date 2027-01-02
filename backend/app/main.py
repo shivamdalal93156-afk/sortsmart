@@ -13,6 +13,7 @@ from .workflow import router
 from .analytics import analytics
 from .extras import extra
 from .dispatch import dispatch
+from .preview import mount_preview
 
 app = FastAPI(title="SORTSMART")
 app.add_middleware(
@@ -239,3 +240,6 @@ def entries(page: int = 1, u=Depends(roles("household", "admin")), s=Depends(db)
         )
         for x in rows
     ]
+
+
+mount_preview(app)

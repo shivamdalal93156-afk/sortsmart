@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { api, Form, useData, message } from "./core";
 import Land from "./Land";
+import DemoLogin from "./DemoLogin";
 import Check from "./Check";
 import { lazy, Suspense } from "react";
 const Stats = lazy(() => import("./Stats"));
@@ -135,7 +136,7 @@ export function App() {
   function logout() {
     delete sessionStorage.token;
     user(null);
-    location.hash = "/";
+    location.hash = me?.preview ? "/login" : "/";
   }
   if (needsConfig && (err || (signed && !me && error)))
     return (
@@ -161,7 +162,14 @@ export function App() {
       </main>
     );
   const auth = async (data: any) => {
-    sessionStorage.token = (await api.post("/auth/" + path, data)).data.token;
+    const preview =
+      path === "login" &&
+      ["admin", "collector", "home"].some(
+        (role) => data.email.trim().toLowerCase() === role + "@demo.invalid",
+      );
+    const endpoint = preview ? "/preview/login" : "/auth/" + path;
+    const { token } = (await api.post(endpoint, data)).data;
+    sessionStorage.token = preview ? "preview:" + token : token;
     location.hash = "/";
     set("");
     reload();
@@ -183,24 +191,32 @@ export function App() {
         </header>
         {error && <p>{error}</p>}
         {["login", "register"].includes(path) ? (
-          <section className="card auth" key={path}>
-            <small>CHALAKUDY / KERALA</small>
-            <h2>{path === "login" ? "Welcome back" : "Create a household"}</h2>
-            <Form
-              fields={[
-                ["email", "Email", "email"],
-                ["password", "Password · 10–72 bytes", "password"],
-                ...(path === "register" ? profile(cfg) : []),
-              ]}
-              submit={auth}
-              label={path === "login" ? "Sign in" : "Register"}
-            />
-            <Link to={path === "login" ? "/register" : "/login"}>
-              {path === "login"
-                ? "Register a household"
-                : "Already registered? Sign in"}
-            </Link>
-          </section>
+          <div className={path === "login" ? "login-layout" : ""}>
+            <section className="card auth" key={path}>
+              <small>CHALAKUDY / KERALA</small>
+              <h2>
+                {path === "login" ? "Welcome back" : "Create a household"}
+              </h2>
+              {path === "login" && (
+                <p>Sign in with your own account or try a demo role.</p>
+              )}
+              <Form
+                fields={[
+                  ["email", "Email", "email"],
+                  ["password", "Password · 10–72 bytes", "password"],
+                  ...(path === "register" ? profile(cfg) : []),
+                ]}
+                submit={auth}
+                label={path === "login" ? "Sign in" : "Register"}
+              />
+              <Link to={path === "login" ? "/register" : "/login"}>
+                {path === "login"
+                  ? "Register a household"
+                  : "Already registered? Sign in"}
+              </Link>
+            </section>
+            {path === "login" && <DemoLogin login={auth} />}
+          </div>
         ) : path === "Check" ? (
           <>
             {err && (
@@ -324,15 +340,34 @@ export function App() {
         </footer>
       </div>
     );
-  const page = pages[me.role].includes(path) ? path : "Overview";
+  const menu = me.preview
+    ? pages[me.role].filter(
+        (p) =>
+          ![
+            "Profile",
+            "Scanner",
+            "Rules",
+            "Assistant",
+            "Imports",
+            "Verification",
+            "Alerts",
+          ].includes(p),
+      )
+    : pages[me.role];
+  const page = menu.includes(path) ? path : "Overview";
   const props = { page, me, cfg, v, reload, profile: profile(cfg) };
   return (
-    <div className="shell">
+    <div
+      className={me.preview ? "shell preview-shell" : "shell"}
+      data-page={page}
+    >
       <aside>
         {brand}
-        <small>{me.role} workspace</small>
+        <small>
+          {me.preview && me.role === "worker" ? "collector" : me.role} workspace
+        </small>
         <nav>
-          {pages[me.role].map((p) => {
+          {menu.map((p) => {
             const Icon = nav[p];
             return (
               <NavLink key={p} to={p === "Overview" ? "/" : "/" + p}>
@@ -344,10 +379,24 @@ export function App() {
         </nav>
         <button onClick={logout}>
           <LogOut size={17} />
-          Sign out
+          {me.preview ? "Exit demo" : "Sign out"}
         </button>
       </aside>
       <main>
+        {me.preview && (
+          <div className="preview-notice">
+            <b>
+              Demo ·{" "}
+              {me.role === "worker"
+                ? "Collector"
+                : me.role === "admin"
+                  ? "Admin"
+                  : "Household"}
+            </b>
+            <span>Read-only sample records · No measured local impact</span>
+            <button onClick={logout}>Switch role</button>
+          </div>
+        )}
         <header>
           <small>CHALAKUDY &nbsp; / &nbsp; {me.name}</small>
         </header>

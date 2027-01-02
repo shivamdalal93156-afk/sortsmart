@@ -5,6 +5,12 @@ export const api = axios.create({
   timeout: 30000,
 });
 api.interceptors.request.use((c) => {
+  if (sessionStorage.token?.startsWith("preview:")) {
+    if (c.url?.startsWith("/check-item")) return c;
+    c.url = "/preview" + c.url;
+    c.headers.Authorization = "Bearer " + sessionStorage.token.slice(8);
+    return c;
+  }
   if (sessionStorage.token)
     c.headers.Authorization = "Bearer " + sessionStorage.token;
   return c;
