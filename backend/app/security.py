@@ -28,11 +28,22 @@ def token(u):
 
 def current(auth=Depends(HTTPBearer()), s=Depends(db)):
     try:
-        uid = int(jwt.decode(auth.credentials, key, algorithms=["HS256"])["sub"])
+        uid = int(
+            jwt.decode(
+                auth.credentials,
+                key,
+                algorithms=["HS256"],
+                options={"require": ["exp", "sub"]},
+            )["sub"]
+        )
     except (jwt.InvalidTokenError, KeyError, ValueError):
         raise HTTPException(401, "Sign in again")
     u = s.get(User, uid)
-    check(u and u.active, "Access denied", 403)
+    check(
+        u and u.active and u.role in ("admin", "worker", "household"),
+        "Access denied",
+        403,
+    )
     return u
 
 

@@ -23,7 +23,7 @@ app.add_middleware(
         "http://127.0.0.1:5173",
     ],
     allow_methods=["*"],
-    allow_headers=["Authorization", "Content-Type"],
+    allow_headers=["Authorization", "Content-Type", "X-Demo-Id", "X-Demo-Method"],
 )
 for r in [router, analytics, extra]:
     app.include_router(r, prefix="/api")
@@ -74,20 +74,21 @@ def register(d: dto.Registration, s=Depends(db)):
 
 
 @app.post("/api/auth/login", dependencies=[Depends(limit)])
-def login(d: dto.Login, s=Depends(db)):
+def login(d: dto.SignIn, s=Depends(db)):
     u = s.query(User).filter_by(email=d.email.lower(), active=True).first()
     check(
         u
+        and (d.role is None or d.role == u.role)
         and len(d.password.encode()) <= 72
         and bcrypt.checkpw(d.password.encode(), u.password.encode()),
-        "Invalid credentials",
+        "Check your role, email and password",
         401,
     )
     return dict(token=token(u))
 
 
 @app.get("/api/auth/me")
-@app.get("/api/households/me")
+@app.get("/api/households/me", dependencies=[Depends(resident)])
 def me(u=Depends(current), s=Depends(db)):
     check(s.get(Environment, 1).mode == MODE, "Database mode mismatch", 503)
     return dict(

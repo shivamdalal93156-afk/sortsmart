@@ -4,16 +4,49 @@ export const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || "/api",
   timeout: 30000,
 });
-api.interceptors.request.use((c) => {
-  if (sessionStorage.token?.startsWith("preview:")) {
+// Only the mounted demo receives snapshots. Keep them out of URLs, logs and real requests.
+api.interceptors.request.use(async (c) => {
+  const opening = c.url === "/preview/login";
+  if (opening || sessionStorage.token?.startsWith("preview:")) {
     if (c.url?.startsWith("/check-item")) return c;
-    c.url = "/preview" + c.url;
-    c.headers.Authorization = "Bearer " + sessionStorage.token.slice(8);
+    if (!opening) {
+      c.url = "/preview" + c.url;
+      c.headers.Authorization = "Bearer " + sessionStorage.token.slice(8);
+    }
+    sessionStorage.demoId ||= crypto.randomUUID();
+    c.headers["X-Demo-Id"] = sessionStorage.demoId;
+    const state = sessionStorage.workspace || "";
+    if (state) {
+      c.headers["X-Demo-Method"] = c.method!.toUpperCase();
+      c.method = "post";
+      const payload =
+        c.data instanceof FormData
+          ? new Response(c.data)
+          : new Response(JSON.stringify(c.data), {
+              headers: { "Content-Type": "application/json" },
+            });
+      c.headers.setContentType(payload.headers.get("content-type")!);
+      c.data = new Blob([state, "\n", await payload.blob()]);
+      c.transformRequest = [(data) => data];
+    }
+    Object.assign(c, { originalWorkspace: state });
     return c;
   }
   if (sessionStorage.token)
     c.headers.Authorization = "Bearer " + sessionStorage.token;
   return c;
+});
+api.interceptors.response.use((r) => {
+  if (r.config.url?.startsWith("/preview/") && r.data?.workspace) {
+    if (
+      sessionStorage.demoId !== r.config.headers["X-Demo-Id"] ||
+      (sessionStorage.workspace || "") !== (r.config as any).originalWorkspace
+    )
+      throw new Error("Demo changed. Refresh and try again.");
+    sessionStorage.workspace = r.data.workspace;
+    r.data = r.data.result;
+  }
+  return r;
 });
 export function message(e: any) {
   const d = e.response?.data?.detail;

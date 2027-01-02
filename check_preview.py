@@ -1,4 +1,4 @@
-"""Exercise only the public sample accounts, without writing records."""
+"""Exercise only the public sample accounts, including edits isolated to a single tab."""
 
 import os, sys, threading, time
 from playwright.sync_api import sync_playwright
@@ -45,8 +45,11 @@ with sync_playwright() as pw:
     )
     p.goto(url + "/#/login")
     for role in ["Admin", "Collector", "Household"]:
-        p.locator(".demo-role").last.wait_for()
-        assert p.locator(".demo-role").count() == 3
+        p.locator(".role-picker").wait_for()
+        assert p.locator(".role-picker button").count() == 3
+        p.locator(".role-picker button").filter(has_text=role).click()
+        p.get_by_text(role + " sign in", exact=True).wait_for()
+        assert p.locator(".demo-role").count() == 1
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
         p.get_by_role("button", name="Open " + role + " demo").click()
         p.locator(".preview-notice").get_by_text(
@@ -57,6 +60,30 @@ with sync_playwright() as pw:
             p.get_by_text(text, exact=False).first.wait_for()
 
         see("open pickups" if role == "Collector" else "Weekly waste")
+        checks = {
+            "Admin": {
+                "People": "Add worker",
+                "Verification": "Batch history",
+                "Imports": "Evidence register",
+                "Rules": "Local guidance",
+                "Alerts": "Test alert settings",
+                "Assistant": "Ask about local guidance",
+                "Reports": "Missed collection",
+            },
+            "Collector": {
+                "Alerts": "Test alert settings",
+                "Reports": "Missed collection",
+            },
+            "Household": {
+                "Scanner": "Identify waste",
+                "Profile": "home@demo.invalid",
+                "Assistant": "Ask about local guidance",
+                "Reports": "Report an issue",
+            },
+        }
+        for name, heading in checks[role].items():
+            p.goto(url + "/#/" + name)
+            see(heading)
         if role == "Admin":
             p.goto(url + "/#/Wards")
             see("Ward priorities")
@@ -70,21 +97,67 @@ with sync_playwright() as pw:
         if role == "Household":
             p.goto(url + "/#/Ledger")
             see("Sample batch")
+            p.locator("select[name=category]").first.select_option(index=1)
+            p.locator("input[name=weight]").first.fill("1")
+            p.locator("input[name=notes]").first.fill("Tab test entry")
+            p.get_by_role("button", name="Save entry").click()
+            p.wait_for_function("!!sessionStorage.workspace")
+            p.reload()
+            see("Tab test entry")
+            p.get_by_role("button", name="Request pickup").first.click()
+            p.locator(".row").filter(has_text="Tab test entry").get_by_text(
+                "Tracked batch"
+            ).wait_for()
+            p.goto(url + "/#/Collections")
+            see("Pending · Batch #241")
             p.goto(url + "/#/Coach")
             see("Latest")
         print(role, "passed", flush=True)
         p.get_by_role("button", name="Switch role").click()
+
+    def enter(role):
+        p.locator(".role-picker button").filter(has_text=role).click()
+        p.get_by_role("button", name="Open " + role + " demo").click()
+        see("Demo · " + role)
+        p.goto(url + "/#/Collections")
+
+    enter("Admin")
+    row = p.locator(".row").filter(has_text="Batch #241")
+    row.locator("select[name=worker]").select_option("2")
+    row.get_by_role("button", name="Assign").click()
+    see("Assigned · Batch #241")
+    p.get_by_role("button", name="Switch role").click()
+    enter("Collector")
+    row.get_by_role("button", name="Mark arrival").click()
+    see("In Progress · Batch #241")
+    for field, value in {
+        "accepted": 1,
+        "rejected": 0,
+        "correct": 1,
+        "stream": 0,
+        "contaminant": 0,
+    }.items():
+        row.locator("input[name=" + field + "]").fill(str(value))
+    row.get_by_role("button", name="Complete pickup").click()
+    p.get_by_text("3 open pickups", exact=True).first.wait_for()
+    p.get_by_role("button", name="Switch role").click()
+    enter("Household")
+    p.locator("select").first.select_option(label="History")
+    see("Completed · Batch #241")
+    p.get_by_role("button", name="Switch role").click()
+    print("Cross-role pickup passed")
     p.set_viewport_size({"width": 1366, "height": 850})
-    p.locator(".demo-role").first.wait_for()
+    p.locator(".role-picker button").filter(has_text="Admin").click()
     creds = p.locator(".demo-role").first.locator("dd").all_text_contents()
     p.locator("input[name=email]").fill(creds[0])
     p.locator("input[name=password]").fill(creds[1])
-    p.get_by_role("button", name="Sign in", exact=True).click()
+    p.get_by_role("button", name="Sign in as Admin", exact=True).click()
     see("Weekly waste")
     p.reload()
     see("Weekly waste")
     p.get_by_role("button", name="Exit demo").click()
-    see("Try a demo account")
+    see("Choose your role")
+    assert not p.evaluate("!!sessionStorage.workspace")
     assert not errors, errors
     print("Manual credentials, refresh and sign-out passed")
     browser.close()

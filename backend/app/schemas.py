@@ -18,6 +18,10 @@ class Login(Data):
     password: Text
 
 
+class SignIn(Login):
+    role: Literal["admin", "household", "worker"] | None = None
+
+
 class Profile(Data):
     name: Text
     size: int = Field(gt=0, le=100)

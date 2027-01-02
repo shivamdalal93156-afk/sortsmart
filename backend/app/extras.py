@@ -289,7 +289,12 @@ def ask(d: dto.Question, u=Depends(roles("household", "admin")), s=Depends(db)):
     from .analytics import overview
     from .main import config
 
-    context = config(s)
+    if s.info.get("preview"):
+        from .preview import sample_config
+        context = sample_config(s)
+        cfg = None
+    else:
+        context = config(s)
     if u.role == "household":
         h = s.query(Home).filter_by(user=u.id).one()
         context["wards"] = [w for w in context["wards"] if w.id == h.ward]
@@ -297,7 +302,7 @@ def ask(d: dto.Question, u=Depends(roles("household", "admin")), s=Depends(db)):
     context["last_28_days"] = overview(
         date.today() - timedelta(days=27), date.today(), s=s, u=u
     )["now"]
-    if not all(cfg):
+    if not cfg or not all(cfg):
         from .local_guide import answer
 
         return answer(d.question, context)

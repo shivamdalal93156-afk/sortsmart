@@ -124,8 +124,10 @@ export function App() {
         })
         .catch((e) => {
           if (!current) return;
-          if (e.response?.status === 401 || e.response?.status === 403)
+          if ([401, 403, 409].includes(e.response?.status)) {
             delete sessionStorage.token;
+            location.hash = "/login";
+          }
           set(message(e));
           user(null);
         });
@@ -133,7 +135,11 @@ export function App() {
       current = false;
     };
   }, [v]);
-  function logout() {
+  function logout(keepDemo = false) {
+    if (!keepDemo) {
+      delete sessionStorage.workspace;
+      delete sessionStorage.demoId;
+    }
     delete sessionStorage.token;
     user(null);
     location.hash = me?.preview ? "/login" : "/";
@@ -150,7 +156,7 @@ export function App() {
         >
           Retry
         </button>
-        {signed && <button onClick={logout}>Sign out</button>}
+        {signed && <button onClick={() => logout()}>Sign out</button>}
       </main>
     );
   if (needsConfig && (!cfg || (signed && !me)))
@@ -164,9 +170,11 @@ export function App() {
   const auth = async (data: any) => {
     const preview =
       path === "login" &&
-      ["admin", "collector", "home"].some(
-        (role) => data.email.trim().toLowerCase() === role + "@demo.invalid",
-      );
+      (data.demo ||
+        ["admin", "collector", "home"].some(
+          (role) => data.email.trim().toLowerCase() === role + "@demo.invalid",
+        ));
+    delete data.demo;
     const endpoint = preview ? "/preview/login" : "/auth/" + path;
     const { token } = (await api.post(endpoint, data)).data;
     sessionStorage.token = preview ? "preview:" + token : token;
@@ -190,33 +198,23 @@ export function App() {
           </Link>
         </header>
         {error && <p>{error}</p>}
-        {["login", "register"].includes(path) ? (
-          <div className={path === "login" ? "login-layout" : ""}>
-            <section className="card auth" key={path}>
-              <small>CHALAKUDY / KERALA</small>
-              <h2>
-                {path === "login" ? "Welcome back" : "Create a household"}
-              </h2>
-              {path === "login" && (
-                <p>Sign in with your own account or try a demo role.</p>
-              )}
-              <Form
-                fields={[
-                  ["email", "Email", "email"],
-                  ["password", "Password · 10–72 bytes", "password"],
-                  ...(path === "register" ? profile(cfg) : []),
-                ]}
-                submit={auth}
-                label={path === "login" ? "Sign in" : "Register"}
-              />
-              <Link to={path === "login" ? "/register" : "/login"}>
-                {path === "login"
-                  ? "Register a household"
-                  : "Already registered? Sign in"}
-              </Link>
-            </section>
-            {path === "login" && <DemoLogin login={auth} />}
-          </div>
+        {path === "login" ? (
+          <DemoLogin login={auth} />
+        ) : path === "register" ? (
+          <section className="card auth">
+            <small>CHALAKUDY / KERALA</small>
+            <h2>Create a household</h2>
+            <Form
+              fields={[
+                ["email", "Email", "email"],
+                ["password", "Password · 10–72 bytes", "password"],
+                ...profile(cfg),
+              ]}
+              submit={auth}
+              label="Register"
+            />
+            <Link to="/login">Already registered? Sign in</Link>
+          </section>
         ) : path === "Check" ? (
           <>
             {err && (
@@ -340,20 +338,7 @@ export function App() {
         </footer>
       </div>
     );
-  const menu = me.preview
-    ? pages[me.role].filter(
-        (p) =>
-          ![
-            "Profile",
-            "Scanner",
-            "Rules",
-            "Assistant",
-            "Imports",
-            "Verification",
-            "Alerts",
-          ].includes(p),
-      )
-    : pages[me.role];
+  const menu = pages[me.role];
   const page = menu.includes(path) ? path : "Overview";
   const props = { page, me, cfg, v, reload, profile: profile(cfg) };
   return (
@@ -363,9 +348,7 @@ export function App() {
     >
       <aside>
         {brand}
-        <small>
-          {me.preview && me.role === "worker" ? "collector" : me.role} workspace
-        </small>
+        <small>{me.role === "worker" ? "collector" : me.role} workspace</small>
         <nav>
           {menu.map((p) => {
             const Icon = nav[p];
@@ -377,7 +360,7 @@ export function App() {
             );
           })}
         </nav>
-        <button onClick={logout}>
+        <button onClick={() => logout()}>
           <LogOut size={17} />
           {me.preview ? "Exit demo" : "Sign out"}
         </button>
@@ -394,7 +377,7 @@ export function App() {
                   : "Household"}
             </b>
             <span>Read-only sample records · No measured local impact</span>
-            <button onClick={logout}>Switch role</button>
+            <button onClick={() => logout(true)}>Switch role</button>
           </div>
         )}
         <header>

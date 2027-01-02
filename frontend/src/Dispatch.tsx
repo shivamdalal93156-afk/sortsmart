@@ -244,7 +244,7 @@ function Pickups({ data, cat, me, staff, reload }: any) {
   );
 }
 
-function Alerts({ reload }: any) {
+function Alerts({ reload, me }: any) {
   const { data, error } = useData("/alerts");
   const [key, setKey] = useState("");
   const [note, show] = useState("");
@@ -270,12 +270,19 @@ function Alerts({ reload }: any) {
         ))}
       </section>
       <section>
-        <h3>Optional n8n delivery</h3>
-        <p>
-          Use only your own contact details. Leave a channel blank to opt out.
-          Saving replaces your key and cancels waiting messages. Both fields
-          blank disconnects automation.
-        </p>
+        <h3>{me.preview ? "Test alert settings" : "Optional n8n delivery"}</h3>
+        {me.preview ? (
+          <p>
+            Use fictional contact details only. Changes stay in this tab. Queued
+            alerts simulate delivery and never send email or SMS.
+          </p>
+        ) : (
+          <p>
+            Use only your own contact details. Leave a channel blank to opt out.
+            Saving replaces your key and cancels waiting messages. Both fields
+            blank disconnects automation.
+          </p>
+        )}
         <form
           onSubmit={async (e) => {
             e.preventDefault();
@@ -287,11 +294,13 @@ function Alerts({ reload }: any) {
                 "/alerts",
                 Object.fromEntries(new FormData(e.currentTarget)),
               );
-              setKey(r.data.key || "");
+              setKey(me.preview ? "" : r.data.key || "");
               show(
-                r.data.key
-                  ? "Saved. Copy the private key now. It is shown once."
-                  : "Disconnected.",
+                me.preview
+                  ? "Saved in this demo."
+                  : r.data.key
+                    ? "Saved. Copy the private key now. It is shown once."
+                    : "Disconnected.",
               );
             } catch (ex) {
               show(message(ex));
@@ -317,9 +326,11 @@ function Alerts({ reload }: any) {
         </form>
         <p role="status">
           {note ||
-            (data.connected
-              ? "Key issued. Check your n8n workflow for delivery status."
-              : "External delivery off.")}
+            (me.preview
+              ? "External delivery disabled in demo."
+              : data.connected
+                ? "Key issued. Check your n8n workflow for delivery status."
+                : "External delivery off.")}
         </p>
         {key && (
           <label>
@@ -340,24 +351,28 @@ function Alerts({ reload }: any) {
             </Action>
           </label>
         )}
-        <p>
-          Import each desired workflow into n8n. Add the private header and
-          sender credentials before activating. SMS may incur mobile carrier
-          fees.
-        </p>
-        <div className="actions">
-          <a href="/email.json" download>
-            Email workflow
-          </a>
-          <a href="/sms.json" download>
-            SMS workflow
-          </a>
-        </div>
-        <p>
-          Queued means waiting for n8n. Claimed means processing or awaiting
-          review. Submitted means the provider accepted the request. Delivery is
-          unconfirmed.
-        </p>
+        {!me.preview && (
+          <>
+            <p>
+              Import each desired workflow into n8n. Add the private header and
+              sender credentials before activating. SMS may incur mobile carrier
+              fees.
+            </p>
+            <div className="actions">
+              <a href="/email.json" download>
+                Email workflow
+              </a>
+              <a href="/sms.json" download>
+                SMS workflow
+              </a>
+            </div>
+            <p>
+              Queued means waiting for n8n. Claimed means processing or awaiting
+              review. Submitted means the provider accepted the request.
+              Delivery is unconfirmed.
+            </p>
+          </>
+        )}
       </section>
     </div>
   );

@@ -15,3 +15,4 @@ torch
 torchvision
 tokenizers
 onnxruntime
+cryptography>=44

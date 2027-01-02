@@ -44,7 +44,7 @@ def pickup(d: dto.Pickup, s=Depends(db), u=Depends(resident)):
 
 
 @router.get("/collection/requests")
-def requests(s=Depends(db), u=Depends(current)):
+def requests(s=Depends(db), u=Depends(roles("admin", "worker", "household"))):
     q = (
         s.query(Request, Waste, Assignment, Collection, PickupPin)
         .join(Waste, Request.waste == Waste.id)
@@ -113,9 +113,9 @@ def change(id: int, s=Depends(db), u=Depends(roles("worker", "household"))):
         r.status = "In Progress"
     else:
         check(
-            s.get(Home, s.get(Waste, r.waste).home).user == u.id
-            and r.status == "Pending"
+            s.get(Home, s.get(Waste, r.waste).home).user == u.id, "Private pickup", 403
         )
+        check(r.status == "Pending")
         r.status = "Cancelled"
         clear_pin(s, id)
     notify(s, r, r.status)
@@ -243,7 +243,7 @@ def report(d: dto.Issue, s=Depends(db), u=Depends(resident)):
 
 
 @router.get("/reports")
-def reports(s=Depends(db), u=Depends(current)):
+def reports(s=Depends(db), u=Depends(roles("admin", "worker", "household"))):
     q = s.query(Report)
     if u.role == "household":
         q = q.filter_by(user=u.id)
