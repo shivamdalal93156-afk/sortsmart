@@ -1,0 +1,124 @@
+{
+  "id": "SortSmartGmail01",
+  "name": "SortSmart Gmail pickup alerts",
+  "active": false,
+  "nodes": [
+    {
+      "id": "4ca87260-0200-4558-89a0-afe2e503a010",
+      "name": "Every 15 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "4ca87260-0200-4558-89a0-afe2e503a011",
+      "name": "Claim",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "https://sortsmart-chalakudy.vercel.app/api/automation/email/claim",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "4ca87260-0200-4558-89a0-afe2e503a012",
+      "name": "Send email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $json.to }}",
+        "subject": "={{ '[SortSmart] ' + $json.priority + ' | Pickup #' + $json.request }}",
+        "emailType": "text",
+        "message": "={{ $json.message + '\\n\\nReview the priority map\\nhttps://sortsmart-chalakudy.vercel.app/#/Pickup%20map\\n\\nManage pickup\\nhttps://sortsmart-chalakudy.vercel.app/#/Collections' }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "id": "4ca87260-0200-4558-89a0-afe2e503a013",
+      "name": "Confirm submission",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "=https://sortsmart-chalakudy.vercel.app/api/automation/email/{{ $('Claim').item.json.id }}/ack",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "position": [
+        720,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Every 15 minutes": {
+      "main": [
+        [
+          {
+            "node": "Claim",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim": {
+      "main": [
+        [
+          {
+            "node": "Send email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send email": {
+      "main": [
+        [
+          {
+            "node": "Confirm submission",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  }
+}

@@ -6,9 +6,15 @@ from .models import PickupPin, AlertSettings, PickupAlert, Request, Home, Waste,
 from .schemas import Data
 from .security import check, roles, resident, limit
 from .db import db
+from .priority import board, priority_message
 
 dispatch = APIRouter()
 staff = roles("admin", "worker")
+
+
+@dispatch.get("/dispatch/zones")
+def zones(days: Literal["7", "28", "90"] = "28", s=Depends(db), u=Depends(staff)):
+    return board(s, u, int(days))
 
 
 class Pin(Data):
@@ -77,12 +83,22 @@ def alerts(s=Depends(db), u=Depends(staff)):
         .order_by(PickupAlert.id.desc())
         .limit(30)
     )
+    by_id = {x["id"]: zone for zone in board(s, u)["zones"] for x in zone["stops"]}
     return dict(
         email=p.email if p else "",
         phone=p.phone if p else "",
         connected=bool(p and p.digest),
         records=[
-            dict(id=a.id, body=a.body, date=a.created_at, email=a.email, sms=a.sms)
+            dict(
+                id=a.id,
+                body=a.body,
+                date=a.created_at,
+                email=a.email,
+                sms=a.sms,
+                context=priority_message(by_id[a.request])
+                if a.request in by_id
+                else None,
+            )
             for a in rows
         ],
     )
@@ -141,9 +157,25 @@ def claim(channel: Channel, x_alert_key: str = Header(), s=Depends(db)):
         .all()
     )
     result = []
+    owner = s.get(User, p.user)
+    zone_by_request = (
+        {stop["id"]: z for z in board(s, owner)["zones"] for stop in z["stops"]}
+        if rows
+        else {}
+    )
     for row in rows:
         setattr(row, channel, "Claimed")
-        result.append(dict(id=row.id, to=dest, message=row.body))
+        zone = zone_by_request.get(row.request)
+        detail = (" " + priority_message(zone)) if zone and channel == "email" else ""
+        result.append(
+            dict(
+                id=row.id,
+                to=dest,
+                message=row.body + detail,
+                priority=zone["risk"] if zone else "Update",
+                request=row.request,
+            )
+        )
     s.commit()
     return result
 

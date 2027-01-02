@@ -33,9 +33,14 @@ with sync_playwright() as pw:
         p.on("pageerror", lambda e: errors.append(e.stack))
         p.set_default_timeout(12000)
         p.goto(url + "login")
+        p.locator(".role-picker button").filter(
+            has_text={"worker": "Collector", "admin": "Admin", "home": "Household"}[
+                name
+            ]
+        ).click()
         p.fill("[name=email]", name + "@sortsmart.test")
         p.fill("[name=password]", os.environ["DEMO_PASSWORD"])
-        p.get_by_role("button", name="Sign in").click()
+        p.get_by_role("button", name="Sign in as", exact=False).click()
         p.get_by_role("button", name="Sign out").wait_for()
         return p
 
@@ -62,7 +67,7 @@ with sync_playwright() as pw:
             assert p.evaluate("document.documentElement.scrollWidth<=window.innerWidth")
             p.get_by_role("link", name="Alerts", exact=True).first.click()
             p.get_by_text("Optional n8n delivery").wait_for()
-            assert p.locator("a[download]").count() == 2
+            assert p.locator("a[download]").count() == 3
             assert p.evaluate("document.documentElement.scrollWidth<=window.innerWidth")
     finally:
         h.get_by_text("Edit pickup pin", exact=True).first.click()

@@ -296,6 +296,9 @@ export function App() {
                     </Link>
                   </div>
                   <p className="privacy">No sign-in needed for a photo check</p>
+                  <Link className="demo-access" to="/login">
+                    Explore the three demo roles <ArrowRight size={16} />
+                  </Link>
                 </div>
                 <Land />
               </div>
@@ -376,7 +379,9 @@ export function App() {
                   ? "Admin"
                   : "Household"}
             </b>
-            <span>Read-only sample records · No measured local impact</span>
+            <span>
+              Editable sample data · Changes stay in this tab until exit
+            </span>
             <button onClick={() => logout(true)}>Switch role</button>
           </div>
         )}

@@ -4,12 +4,27 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { api, Action, useData, kg, message } from "./core";
 
+import "./priority.css";
+const colors = {
+  High: "#b52437",
+  Watch: "#a35707",
+  Low: "#007256",
+  Unknown: "#546478",
+};
+const layers = {
+  risk: "Overall priority",
+  quality: "Waste quality risk",
+  staffing: "Staffing pressure",
+  delay: "Pickup delay",
+};
 type Point = [number, number];
 function MapPanel({ rows, onPick, focus }: any) {
   const ref = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const [failed, fail] = useState(false);
-  const coords = JSON.stringify(rows.map((x) => [x.id, x.pin, x.status]));
+  const coords = JSON.stringify(
+    rows.map((x) => [x.id, x.pin, x.status, x.level, x.area?.name]),
+  );
   useEffect(() => {
     const m = L.map(ref.current!, {
       scrollWheelZoom: false,
@@ -18,15 +33,40 @@ function MapPanel({ rows, onPick, focus }: any) {
       inertia: false,
     }).setView([10.307, 76.334], 13);
     map.current = m;
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
-    })
+    const tiles = L.tileLayer(
+      "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      {
+        maxZoom: 19,
+        referrerPolicy: "strict-origin",
+        crossOrigin: "anonymous",
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+      },
+    )
       .on("tileerror", () => fail(true))
+      .on("tileload", ({ tile }: any) => {
+        // Some blocked responses are valid PNGs. Never leave the warning graphic under stops.
+        const c = document.createElement("canvas").getContext("2d");
+        if (!c) return;
+        c.drawImage(tile, 0, 0);
+        const edge = c.getImageData(3, 0, 1, 128).data;
+        let yellow = 0,
+          black = 0;
+        for (let i = 0; i < edge.length; i += 4) {
+          if (edge[i] > 225 && edge[i + 1] > 215 && edge[i + 2] < 50) yellow++;
+          if (edge[i] < 40 && edge[i + 1] < 40 && edge[i + 2] < 40) black++;
+        }
+        if (yellow > 24 && black > 24) {
+          fail(true);
+          tiles.remove();
+        }
+      })
       .addTo(m);
     if (onPick)
-      m.on("click", (e) => onPick([e.latlng.lat, e.latlng.wrap().lng]));
+      m.on(
+        "click",
+        (e) => m.hasLayer(tiles) && onPick([e.latlng.lat, e.latlng.wrap().lng]),
+      );
     const observer = new ResizeObserver(() => m.invalidateSize());
     observer.observe(ref.current!);
     return () => {
@@ -44,14 +84,30 @@ function MapPanel({ rows, onPick, focus }: any) {
         points.push(x.pin);
         const label = onPick
           ? "Pickup point"
-          : "Pickup #" + x.id + " · " + x.status;
-        const color = onPick
-          ? "#103f33"
-          : x.status === "Pending"
-            ? "#944607"
-            : x.status === "Assigned"
-              ? "#16589d"
-              : "#067453";
+          : "Pickup #" +
+            x.id +
+            " / " +
+            x.status +
+            " / " +
+            x.area.name +
+            " / " +
+            x.level +
+            " / " +
+            x.stop.hours +
+            "h";
+        const color = onPick ? "#103f33" : colors[x.level];
+        if (!onPick)
+          L.circle(x.pin, {
+            radius: 125,
+            interactive: false,
+            color,
+            weight: 1.5,
+            fillOpacity: 0.21,
+            dashArray: x.level === "Unknown" ? "4 5" : undefined,
+            className: "risk-halo",
+          }).addTo(group);
+        const popup = document.createElement("div");
+        popup.textContent = label;
         const icon = L.divIcon({
           className: "pickup-marker",
           html:
@@ -63,11 +119,12 @@ function MapPanel({ rows, onPick, focus }: any) {
           iconSize: [34, 34],
         });
         L.marker(x.pin, { icon, title: label, alt: label })
-          .bindPopup(label)
+          .bindPopup(popup)
           .addTo(group);
       }
+    if (!points.length && !onPick) m.setView([10.307, 76.334], 13);
     if (points.length && !onPick)
-      m.fitBounds(points, { padding: [32, 32], maxZoom: 16, animate: false });
+      m.fitBounds(points, { padding: [60, 60], maxZoom: 16, animate: false });
     else if (onPick && points.length && !m.getBounds().contains(points[0]))
       m.setView(points[0], 17, { animate: false });
     return () => {
@@ -81,7 +138,8 @@ function MapPanel({ rows, onPick, focus }: any) {
     <>
       {failed && (
         <p role="alert">
-          Some map tiles could not load. Use the pickup address or retry later.
+          Street map unavailable or incomplete. Pins still show relative
+          positions. Use addresses or Directions to navigate.
         </p>
       )}
       <div
@@ -145,76 +203,263 @@ function Pin({ data, reload }: any) {
   );
 }
 
-function Pickups({ data, cat, me, staff, reload }: any) {
-  const [filter, choose] = useState("");
+function Pickups({ data, cat, me, reload, v }: any) {
+  const [days, period] = useState("28");
+  const [layer, paint] = useState("risk");
+  const [filters, set] = useState<any>({});
   const [focus, pan] = useState<Point>();
-  const [worker, select] = useState("");
+  const { data: board, error } = useData("/dispatch/zones?days=" + days, v);
   const admin = me.role === "admin";
-  const rows = data.filter(
-    (x) =>
-      ["Pending", "Assigned", "In Progress"].includes(x.status) &&
-      (!filter || x.status === filter) &&
-      (!worker || String(x.worker || 0) === worker),
+  if (error)
+    return (
+      <section role="alert">
+        {error}
+        <button onClick={reload}>Retry</button>
+      </section>
+    );
+  if (!board) return <section role="status">Reading pickup areas...</section>;
+  const { zones, team } = board;
+  const stops = new Map<number, any>();
+  for (const z of zones)
+    for (const stop of z.stops)
+      stops.set(stop.id, { area: z, stop, level: z[layer] });
+  const open = data
+    .filter((x) => stops.has(x.id))
+    .map((x) => ({ ...x, ...stops.get(x.id) }));
+  const field = (key, title, options) => (
+    <label>
+      {title}
+      <select
+        value={filters[key] || ""}
+        onChange={(e) => set({ ...filters, [key]: e.target.value })}
+      >
+        <option value="">All</option>
+        {options.map((o) => (
+          <option key={o.id ?? o} value={o.id ?? o}>
+            {o.name ?? o}
+          </option>
+        ))}
+      </select>
+    </label>
   );
-  const count = rows.filter((x) => x.pin).length;
+  const rows = open
+    .filter((x) =>
+      Object.entries({
+        level: x.level,
+        ward: x.area.id,
+        status: x.status,
+        material: x.category,
+        worker: x.worker || 0,
+        pin: x.pin ? "Pinned" : "Address only",
+        coverage: x.stop.covered ? "Covered" : "Needs staff",
+      }).every(([k, val]) => !filters[k] || filters[k] === String(val)),
+    )
+    .sort(
+      (a, b) =>
+        zones.indexOf(a.area) - zones.indexOf(b.area) ||
+        b.stop.hours - a.stop.hours,
+    );
+  const visible = zones.filter((z) => rows.some((x) => x.area === z));
+  const pinned = rows.filter((x) => x.pin).length;
+  const materials = Array.from(new Set(open.map((x) => x.category))).map(
+    (id) => ({ id, name: cat(id) }),
+  );
+  const suggested = team[0];
   return (
-    <section>
+    <section className="dispatch-board">
       <div className="actions">
         <Link to="/Collections">Manage collections</Link>
         <button className="light" onClick={reload}>
           Refresh pickups
         </button>
       </div>
-      <h3>
-        {count} pinned · {rows.length - count} address only
-      </h3>
-      <div className="grid2">
+      <h3>Where to act first</h3>
+      <p>
+        {admin
+          ? "All open pickups and ward audits"
+          : "Only your assigned stops and your own audits"}
+        . {me.preview ? "Fictional sample locations and audit results." : ""}
+      </p>
+      <div className="risk-controls">
         <label>
-          Pickup status
-          <select value={filter} onChange={(e) => choose(e.target.value)}>
-            <option value="">All open pickups</option>
-            {admin && <option>Pending</option>}
-            <option>Assigned</option>
-            <option>In Progress</option>
+          Map layer
+          <select
+            value={layer}
+            onChange={(e) => {
+              paint(e.target.value);
+              set({ ...filters, level: "" });
+            }}
+          >
+            {Object.entries(layers).map(([id, label]) => (
+              <option key={id} value={id}>
+                {label}
+              </option>
+            ))}
           </select>
         </label>
-        {admin && (
-          <label>
-            Collector
-            <select value={worker} onChange={(e) => select(e.target.value)}>
-              <option value="">All collectors</option>
-              <option value="0">Unassigned</option>
-              {staff
-                ?.filter((u) => u.role === "worker")
-                .map((u) => (
-                  <option key={u.id} value={u.id}>
-                    {u.name}
-                  </option>
-                ))}
-            </select>
-          </label>
-        )}
+        <label>
+          Audit window
+          <select value={days} onChange={(e) => period(e.target.value)}>
+            {["7", "28", "90"].map((n) => (
+              <option key={n} value={n}>
+                {n} days
+              </option>
+            ))}
+          </select>
+        </label>
+        {field("ward", "Ward", zones)}
+        {field("level", "Risk level", Object.keys(colors))}
+      </div>
+      <details className="more-filters">
+        <summary>Status, material, staffing and location</summary>
+        <div className="risk-controls">
+          {field(
+            "status",
+            "Pickup status",
+            admin
+              ? ["Pending", "Assigned", "In Progress"]
+              : ["Assigned", "In Progress"],
+          )}
+          {field("material", "Material", materials)}
+          {admin &&
+            field("worker", "Collector", [
+              { id: 0, name: "Unassigned" },
+              ...team,
+            ])}
+          {admin && field("coverage", "Staffing", ["Covered", "Needs staff"])}
+          {field("pin", "Location", ["Pinned", "Address only"])}
+        </div>
+      </details>
+      <div className="risk-key">
+        {Object.entries(colors).map(([level, color]) => (
+          <span key={level}>
+            <i style={{ background: color }} />
+            {level}
+          </span>
+        ))}
+        <button
+          className="light"
+          onClick={() => {
+            set({});
+            period("28");
+            paint("risk");
+            pan(undefined);
+          }}
+        >
+          Reset filters
+        </button>
       </div>
       <MapPanel rows={rows} focus={focus} />
-      <p>Orange · Pending &nbsp; Blue · Assigned &nbsp; Green · In progress</p>
-      {!rows.length && <p>No open pickups in this view.</p>}
+      <p>
+        {pinned} pinned / {rows.length - pinned} address only. Circles highlight
+        shared stops within each ward. They do not mark boundaries or pollution
+        spread.
+      </p>
+      <details>
+        <summary>How priority is calculated</summary>
+        <p>
+          These are planning thresholds. A ward is high if any factor is high,
+          then watch, then unknown, then low. Filters narrow stops. Ward ratings
+          still use the full visible workload for your role.
+        </p>
+        <p>
+          Quality uses contaminant kg divided by audited recyclable stream kg.
+          At least 3 stream audits are required. Watch starts at 8%, high at
+          15%. Time since request reaches watch at 24 hours and high at 48
+          hours.
+        </p>
+        <p>
+          Staffing is high with no active assigned collector. A coverage gap or
+          a collector with more than 4 open stops across wards triggers watch.
+          Counts do not establish shift availability.
+        </p>
+      </details>
+      {!rows.length && (
+        <p>No matching open pickups. Try resetting the filters.</p>
+      )}
+      {admin && team.length > 0 && (
+        <div className="crew-strip">
+          <b>Open workload</b>
+          {team.map((w) => (
+            <span key={w.id}>
+              {w.name} / {w.load} stops
+            </span>
+          ))}
+        </div>
+      )}
+      <div className="zone-list">
+        {visible.map((z) => (
+          <article
+            key={z.id}
+            className="zone-card"
+            style={{ borderColor: colors[z[layer]] }}
+          >
+            <small style={{ color: colors[z[layer]] }}>
+              {layers[layer]} / {z[layer]}
+            </small>
+            <h3>{z.name}</h3>
+            <b>{z.action}</b>
+            <p>
+              {z.count} stream audits / {kg(z.loss)} in {kg(z.stream)} /{" "}
+              {z.quality === "Unknown"
+                ? "Insufficient audits"
+                : z.rate + "% contamination"}
+            </p>
+            <p>
+              {z.stops.length} open / {z.crew} collectors / {z.uncovered}{" "}
+              uncovered / oldest {z.hours}h
+            </p>
+            <button
+              className="light"
+              onClick={() =>
+                set({
+                  ...filters,
+                  ward: filters.ward === String(z.id) ? "" : String(z.id),
+                })
+              }
+            >
+              {filters.ward === String(z.id) ? "Show all wards" : "Focus ward"}
+            </button>
+          </article>
+        ))}
+      </div>
       {rows.map((x) => (
         <div className="row" key={x.id}>
           <div>
+            <small style={{ color: colors[x.level] }}>
+              {x.area.name} / {x.level} / {x.stop.hours}h
+            </small>
             <b>
-              #{x.id} · {x.status} · {cat(x.category)} · {kg(x.weight)}
+              #{x.id} / {x.status} / {cat(x.category)} / {kg(x.weight)}
             </b>
             <p>
-              {x.location} · {x.pin ? "Shared pin" : "Address only"}
+              {x.location} / {x.pin ? "Shared pin" : "Address only"}
             </p>
             {admin && (
               <small>
-                {staff?.find((u) => u.id === x.worker)?.name ||
-                  (x.worker ? "Assigned" : "Unassigned")}
+                {team.find((w) => w.id === x.worker)?.name ||
+                  (x.worker ? "Inactive collector" : "Unassigned")}
               </small>
             )}
           </div>
           <div className="actions">
+            {admin &&
+              !x.stop.covered &&
+              x.status !== "In Progress" &&
+              (suggested ? (
+                <Action
+                  run={async () => {
+                    await api.post("/collection/" + x.id + "/assign", {
+                      worker: suggested.id,
+                    });
+                    reload();
+                  }}
+                >
+                  Assign to {suggested.name} ({suggested.load} open)
+                </Action>
+              ) : (
+                <Link to="/People">Add collector</Link>
+              ))}
             {x.pin && (
               <button
                 className="light"
@@ -231,14 +476,15 @@ function Pickups({ data, cat, me, staff, reload }: any) {
                 encodeURIComponent(x.pin ? x.pin.join(",") : x.location)
               }
             >
-              Directions ↗
+              Directions
             </a>
           </div>
         </div>
       ))}
       <small>
-        Directions opens Google Maps with the selected destination. Only
-        household-shared pins are plotted.
+        Assignment suggests the active collector with the fewest open stops.
+        Confirm availability before assigning. Directions shares the destination
+        with Google Maps.
       </small>
     </section>
   );
@@ -255,6 +501,12 @@ function Alerts({ reload, me }: any) {
       <section>
         <small>STAFF INBOX</small>
         <h3>Recent pickup changes</h3>
+        <p>
+          {me.role === "admin"
+            ? "New requests, cancellations, arrivals and outcomes go to admins."
+            : "Assignments and reassignments go to the affected collector."}{" "}
+          Email includes current priority when the pickup is open.
+        </p>
         <button className="light" onClick={reload}>
           Refresh alerts
         </button>
@@ -262,6 +514,8 @@ function Alerts({ reload, me }: any) {
         {data.records.map((x) => (
           <div key={x.id} className="py-4 border-b">
             <b>{x.body}</b>
+            {x.context && <p>Current conditions / {x.context}</p>}
+            {x.context && <Link to="/Pickup map">Open priority map</Link>}
             <p>{new Date(x.date).toLocaleString()}</p>
             <small>
               Email · {x.email} / SMS · {x.sms}
@@ -359,8 +613,11 @@ function Alerts({ reload, me }: any) {
               fees.
             </p>
             <div className="actions">
+              <a href="/gmail.json" download>
+                Gmail workflow
+              </a>
               <a href="/email.json" download>
-                Email workflow
+                SMTP workflow
               </a>
               <a href="/sms.json" download>
                 SMS workflow

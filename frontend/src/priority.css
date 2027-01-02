@@ -1,0 +1,84 @@
+.dispatch-board .risk-controls,
+.zone-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.dispatch-board .risk-controls select {
+  width: 100%;
+  min-width: 0;
+}
+.risk-key,
+.crew-strip,
+.risk-key span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.risk-key {
+  margin: 12px 0;
+}
+.risk-key i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.risk-key button {
+  margin-left: auto;
+  padding: 8px 12px;
+}
+.zone-card {
+  background: #f7f9f4;
+  border-left: 5px solid;
+  padding: 16px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.zone-card h3 {
+  font-size: 20px;
+  margin: 6px 0;
+}
+.zone-card p {
+  font-size: 14px;
+  margin: 8px 0;
+}
+.crew-strip {
+  margin-top: 16px;
+}
+.crew-strip span {
+  padding: 6px 10px;
+  background: #e9f2e5;
+  border-radius: 10px;
+}
+.dispatch-board .row .actions {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.dispatch-board .row .actions button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.dispatch-board summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .dispatch-board .risk-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: 13px;
+  }
+  .risk-key {
+    gap: 7px;
+  }
+  .risk-key span {
+    gap: 4px;
+  }
+  .dispatch-board select {
+    padding: 9px 4px;
+    font-size: 14px;
+  }
+}

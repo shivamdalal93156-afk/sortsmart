@@ -41,6 +41,19 @@ def test_preview_isolated():
                 assert c.put(url + "/alerts", json={}).status_code == (
                     403 if role == "household" else 200
                 )
+                zone = c.get(url + "/dispatch/zones")
+                if role == "household":
+                    assert zone.status_code == 403
+                else:
+                    board = zone.json()
+                    assert {z["quality"] for z in board["zones"]} == {"High", "Low"}
+                    assert sum(len(z["stops"]) for z in board["zones"]) == (
+                        4 if role == "admin" else 3
+                    )
+                    assert sum(z["uncovered"] for z in board["zones"]) == (
+                        1 if role == "admin" else 0
+                    )
+                    assert c.get(url + "/dispatch/zones?days=0").status_code == 422
                 assert c.get(url + "/reports").json()
                 rows = c.get(url + "/collection/requests").json()
                 assert (

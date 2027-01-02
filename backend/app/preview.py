@@ -91,7 +91,7 @@ def sample(today):
                 batch = i * 60 + 60 - j
                 cat = (i + j) % 6 + 1
                 mass = 1 + ((i + 3 * j) % 8) / 8
-                loss = 0.125 if j < 28 else 0.25
+                loss = (0.30 if i % 2 == 0 else 0.075) if j < 28 else 0.25
                 s.add(
                     m.Waste(
                         id=batch,
@@ -114,7 +114,10 @@ def sample(today):
                         waste=batch,
                         location=location,
                         status=status,
-                        created_at=stamp,
+                        created_at=stamp
+                        if j
+                        else datetime.now(timezone.utc)
+                        - timedelta(hours=[9, 4, 51, 6][i]),
                     )
                 )
                 if status != "Pending":
@@ -123,7 +126,7 @@ def sample(today):
                     s.add(
                         m.PickupPin(
                             request=batch,
-                            lat=10.304 + i * 0.002,
+                            lat=10.304 + (i // 2) * 0.0016,
                             lng=76.332 + (i % 2) * 0.004,
                         )
                     )
@@ -440,6 +443,7 @@ def mount_preview(app):
         ("/waste/records/{wid}", main.record, "PUT"),
         ("/waste/records/{wid}", main.remove, "DELETE"),
         ("/collection/{id}/pin", dispatch.pin, "PUT"),
+        ("/dispatch/zones", dispatch.zones, "GET"),
         ("/alerts", dispatch.alerts, "GET"),
         ("/alerts", dispatch.settings, "PUT"),
     ]:

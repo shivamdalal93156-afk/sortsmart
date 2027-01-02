@@ -90,10 +90,32 @@ with sync_playwright() as pw:
             p.locator("td").get_by_text("Sample ward 1").or_(
                 p.locator("td").filter(has_text="Sample ward 1")
             ).first.wait_for()
-        if role == "Collector":
+        if role in ("Admin", "Collector"):
             p.goto(url + "/#/Pickup%20map")
             p.locator(".pickup-marker").first.wait_for()
-            assert p.locator(".pickup-marker").count() == 3
+            expected = 4 if role == "Admin" else 3
+            assert p.locator(".pickup-marker").count() == expected
+            assert p.locator(".risk-halo").count() == expected
+            p.get_by_label("Map layer").select_option("quality")
+            p.get_by_label("Risk level").select_option("High")
+            p.wait_for_function(
+                "document.querySelectorAll('.pickup-marker').length=="
+                + str(2 if role == "Admin" else 1)
+            )
+            p.get_by_label("Map layer").select_option("staffing")
+            p.get_by_label("Map layer").select_option("delay")
+            p.get_by_label("Audit window").select_option("7")
+            p.locator(".dispatch-board .zone-card").first.wait_for()
+            p.get_by_role("button", name="Reset filters").click()
+            p.locator(".risk-halo").first.wait_for()
+            p.locator(".leaflet-tile-loaded").first.wait_for(timeout=12000)
+            p.wait_for_timeout(600)
+            if os.getenv("MAP_SHOT"):
+                p.locator(".leaflet-container").screenshot(
+                    path=os.environ["MAP_SHOT"] + role + ".png"
+                )
+            assert not p.get_by_text("Street map unavailable", exact=False).count()
+            assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
         if role == "Household":
             p.goto(url + "/#/Ledger")
             see("Sample batch")
