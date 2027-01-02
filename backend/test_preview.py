@@ -268,7 +268,7 @@ def test_regular_login_role_checks():
             )
     app.dependency_overrides[db] = local_db
     try:
-        with TestClient(app) as c:
+        with TestClient(app, client=("regular-login-test", 50000)) as c:
             for role in ["household", "worker", "admin"]:
                 payload = dict(email=role + "@example.test", password=password)
                 wrong = "admin" if role != "admin" else "household"

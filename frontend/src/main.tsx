@@ -101,6 +101,7 @@ export function App() {
       (path === "Overview" ? "SortSmart" : path + " · SortSmart") +
       " | Chalakudy";
   }, [path]);
+  const pickupView = React.useRef<any>({});
   const [search, setSearch] = useState("");
   const [v, refresh] = useState(0),
     [me, user] = useState<any>(),
@@ -136,6 +137,7 @@ export function App() {
     };
   }, [v]);
   function logout(keepDemo = false) {
+    pickupView.current = {};
     if (!keepDemo) {
       delete sessionStorage.workspace;
       delete sessionStorage.demoId;
@@ -343,7 +345,7 @@ export function App() {
     );
   const menu = pages[me.role];
   const page = menu.includes(path) ? path : "Overview";
-  const props = { page, me, cfg, v, reload, profile: profile(cfg) };
+  const props = { page, me, cfg, v, reload, pickupView, profile: profile(cfg) };
   return (
     <div
       className={me.preview ? "shell preview-shell" : "shell"}

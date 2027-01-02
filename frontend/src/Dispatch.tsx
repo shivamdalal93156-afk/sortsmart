@@ -203,10 +203,16 @@ function Pin({ data, reload }: any) {
   );
 }
 
-function Pickups({ data, cat, me, reload, v }: any) {
-  const [days, period] = useState("28");
-  const [layer, paint] = useState("risk");
-  const [filters, set] = useState<any>({});
+function Pickups({ data, cat, me, reload, v, pickupView }: any) {
+  const owner = (me.preview ? "demo" : "live") + me.id;
+  const saved = pickupView.current.owner === owner ? pickupView.current : {};
+  const [days, period] = useState<string>(saved.days || "28");
+  const [layer, paint] = useState<string>(saved.layer || "risk");
+  const [filters, set] = useState<any>(saved.filters || {});
+  const [notice] = useState<string>(saved.notice || "");
+  useEffect(() => {
+    pickupView.current = { owner, days, layer, filters };
+  }, [owner, days, layer, filters, pickupView]);
   const [focus, pan] = useState<Point>();
   const { data: board, error } = useData("/dispatch/zones?days=" + days, v);
   const admin = me.role === "admin";
@@ -274,6 +280,7 @@ function Pickups({ data, cat, me, reload, v }: any) {
         </button>
       </div>
       <h3>Where to act first</h3>
+      {notice && <p role="status">{notice}</p>}
       <p>
         {admin
           ? "All open pickups and ward audits"
@@ -310,7 +317,18 @@ function Pickups({ data, cat, me, reload, v }: any) {
         {field("ward", "Ward", zones)}
         {field("level", "Risk level", Object.keys(colors))}
       </div>
-      <details className="more-filters">
+      <details
+        className="more-filters"
+        open={
+          !!(
+            filters.status ||
+            filters.worker ||
+            filters.coverage ||
+            filters.material ||
+            filters.pin
+          )
+        }
+      >
         <summary>Status, material, staffing and location</summary>
         <div className="risk-controls">
           {field(
@@ -452,6 +470,12 @@ function Pickups({ data, cat, me, reload, v }: any) {
                     await api.post("/collection/" + x.id + "/assign", {
                       worker: suggested.id,
                     });
+                    pickupView.current.notice =
+                      "Pickup #" +
+                      x.id +
+                      " assigned to " +
+                      suggested.name +
+                      ". The collector can now see this stop.";
                     reload();
                   }}
                 >

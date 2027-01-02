@@ -174,7 +174,15 @@ function ScanItem({ x, cfg, number }: any) {
     </section>
   );
 }
-export default function Tasks({ me, page, cfg, v, reload, profile }: any) {
+export default function Tasks({
+  me,
+  page,
+  cfg,
+  v,
+  reload,
+  profile,
+  pickupView,
+}: any) {
   const [num, move] = useState(1),
     [editing, edit] = useState<any>(),
     [answer, say] = useState(""),
@@ -258,7 +266,9 @@ export default function Tasks({ me, page, cfg, v, reload, profile }: any) {
   const query = new URLSearchParams(location.hash.split("?")[1]);
   if (page === "Scanner") return <Scanner cfg={cfg} />;
   if (page === "Pickup map" || page === "Alerts")
-    return <Dispatch {...{ page, data, cat, me, staff, reload, v }} />;
+    return (
+      <Dispatch {...{ page, data, cat, me, staff, reload, v, pickupView }} />
+    );
   if (page === "Profile")
     return (
       <section>

@@ -61,6 +61,10 @@ def test_alerts_and_location(c):
     event = c.post(api + "claim", headers=a).json()[0]
     assert (
         "New pickup" in event["message"]
+        and "priority" in event["message"]
+        and event["request"] == rid
+        and event["to"] == "staff@example.invalid"
+        and "10.3" not in event["message"]
         and c.post(api + "claim", headers=a).json() == []
     )
     ack = api + str(event["id"]) + "/ack"
