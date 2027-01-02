@@ -122,6 +122,30 @@ class Request(Row):
     location = txt()
 
 
+class PickupPin(Row):
+    __tablename__ = "pickup_pins"
+    request = fk("collection_requests", unique=True, nullable=False)
+    lat = C(Numeric(9, 6), nullable=False)
+    lng = C(Numeric(9, 6), nullable=False)
+
+
+class AlertSettings(Row):
+    __tablename__ = "staff_alert_settings"
+    user = fk("users", unique=True, nullable=False)
+    email = txt()
+    phone = txt()
+    digest = C(String, unique=True)
+
+
+class PickupAlert(Row):
+    __tablename__ = "pickup_alerts"
+    user = fk("users", nullable=False)
+    request = fk("collection_requests", nullable=False)
+    body = txt()
+    email = txt("Off")
+    sms = txt("Off")
+
+
 class Assignment(Row):
     __tablename__ = "collection_assignments"
     request = fk("collection_requests", unique=True, nullable=False)

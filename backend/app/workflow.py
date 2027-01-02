@@ -3,6 +3,7 @@ from .models import *
 from .security import *
 from . import schemas as dto
 from .seed import add
+from .dispatch import notify, clear_pin
 
 router = APIRouter()
 
@@ -37,6 +38,7 @@ def pickup(d: dto.Pickup, s=Depends(db), u=Depends(resident)):
         r.location = h.location
     else:
         r = add(s, Request(waste=x.id, location=h.location))
+    notify(s, r, "New pickup requested")
     s.commit()
     return r
 
@@ -44,11 +46,12 @@ def pickup(d: dto.Pickup, s=Depends(db), u=Depends(resident)):
 @router.get("/collection/requests")
 def requests(s=Depends(db), u=Depends(current)):
     q = (
-        s.query(Request, Waste, Assignment, Collection)
+        s.query(Request, Waste, Assignment, Collection, PickupPin)
         .join(Waste, Request.waste == Waste.id)
         .join(Home, Waste.home == Home.id)
         .outerjoin(Assignment, Assignment.request == Request.id)
         .outerjoin(Collection, Collection.request == Request.id)
+        .outerjoin(PickupPin, PickupPin.request == Request.id)
     )
     if u.role == "household":
         q = q.filter(Home.user == u.id)
@@ -62,11 +65,16 @@ def requests(s=Depends(db), u=Depends(current)):
             weight=x.weight,
             day=x.day,
             status=r.status,
-            location=r.location if r.status in ["Assigned", "In Progress"] else None,
+            location=r.location
+            if r.status in ["Pending", "Assigned", "In Progress"]
+            else None,
+            pin=[float(pin.lat), float(pin.lng)]
+            if pin and r.status in ["Pending", "Assigned", "In Progress"]
+            else None,
             worker=a.worker if a else None,
             result=c,
         )
-        for r, x, a, c in q.order_by(Request.id.desc())
+        for r, x, a, c, pin in q.order_by(Request.id.desc())
     ]
 
 
@@ -78,8 +86,13 @@ def assign(id: int, d: dto.Assign, s=Depends(db), u=Depends(admin)):
     a = s.query(Assignment).filter_by(request=id).first() or add(
         s, Assignment(request=id, worker=d.worker)
     )
+    if r.status == "Assigned":
+        if a.worker == d.worker:
+            return
+        notify(s, r, "Pickup reassigned away from you", a.worker)
     a.worker = d.worker
     r.status = "Assigned"
+    notify(s, r, "Pickup assigned to you", d.worker)
     s.commit()
 
 
@@ -104,6 +117,8 @@ def change(id: int, s=Depends(db), u=Depends(roles("worker", "household"))):
             and r.status == "Pending"
         )
         r.status = "Cancelled"
+        clear_pin(s, id)
+    notify(s, r, r.status)
     s.commit()
 
 
@@ -159,6 +174,8 @@ def finish(id: int, d: dto.Finish, s=Depends(db), u=Depends(worker)):
             ),
         )
     )
+    clear_pin(s, id)
+    notify(s, r, r.status)
     s.commit()
 
 

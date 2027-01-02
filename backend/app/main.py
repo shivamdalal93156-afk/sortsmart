@@ -12,6 +12,7 @@ from .seed import add
 from .workflow import router
 from .analytics import analytics
 from .extras import extra
+from .dispatch import dispatch
 
 app = FastAPI(title="SORTSMART")
 app.add_middleware(
@@ -25,6 +26,7 @@ app.add_middleware(
 )
 for r in [router, analytics, extra]:
     app.include_router(r, prefix="/api")
+app.include_router(dispatch, prefix="/api")
 
 
 @app.middleware("http")
